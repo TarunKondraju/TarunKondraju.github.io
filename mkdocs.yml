@@ -38,6 +38,7 @@ extra_css:
 
 extra_javascript:
   - assets/js/gallery.js
+  - assets/js/header-home.js
 
 markdown_extensions:
   - md_in_html        
