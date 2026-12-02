@@ -25,10 +25,10 @@
 
 ## Education
 
-* **Ph.D. in Spatial Informatics** | *International Institute of Information Technology, Hyderabad* | 2013 - 2021 | GPA: 7.67
+* **Ph.D. in Spatial Informatics** | *International Institute of Information Technology, Hyderabad* | 2013 - 2021
     * **Thesis:** Water Quality in Inland Water Bodies and Its Interaction with Land Use.
-* **M.Tech. in Energy and Environmental Engineering** | *Vellore Institute of Technology* | 2010 - 2012 | GPA: 7.68
-* **B.Tech. in Biotechnology** | *St. Martin's Engineering College, Hyderabad* | 2006 - 2010 | 62.85%
+* **M.Tech. in Energy and Environmental Engineering** | *Vellore Institute of Technology* | 2010 - 2012
+* **B.Tech. in Biotechnology** | *St. Martin's Engineering College, Hyderabad* | 2006 - 2010
 
 ## Invited Talks & Resource Person Roles
 

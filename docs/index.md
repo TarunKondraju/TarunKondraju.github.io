@@ -11,7 +11,6 @@ hide:
   <h2>Geospatial Scientist | UAV & Remote Sensing Expert | Ph.D. in Spatial Informatics</h2>
   <p class="hero-pitch">I turn satellite, drone and field-sensor data into tools that people use to manage crops, soil and water.</p>
   <div class="hero-buttons">
-    <a class="md-button md-button--primary" href="assets/TarunKondraju-CV.pdf" download>Download CV</a>
     <a class="md-button" href="projects/">Projects</a>
     <a class="md-button" href="publications/">Publications</a>
     <a class="md-button" href="https://scholar.google.com/citations?user=rPVbmEYAAAAJ">Google Scholar</a>
@@ -281,10 +280,9 @@ Website for Vedic and KP system based astrology predictions and kundali matching
 
 ## Open to Opportunities
 
-I am looking for roles in **academia, research organisations, GIS and remote sensing companies, agriculture and environmental firms, agri-insurance and startups** – faculty and scientist posts, project and consulting roles, and product teams building with Earth-observation data.
+I am looking for roles in **academia, research organisations, GIS and remote sensing companies, agriculture and environmental firms, agri-insurance and startups** – faculty and scientist posts, project and consulting roles, and product teams building with Earth-observation data. To receive my CV, please email me and I will send it to you.
 
 <a class="md-button md-button--primary" href="mailto:tarun.kondraju@gmail.com">Email me</a>
 <a class="md-button" href="https://www.linkedin.com/in/dr-tarun-kondraju-ph-d-99493372/">LinkedIn</a>
-<a class="md-button" href="assets/TarunKondraju-CV.pdf" download>Download CV</a>
 
 </div>
