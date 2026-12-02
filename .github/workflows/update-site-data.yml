@@ -1,0 +1,65 @@
+name: Update site data (papers, CV, news, home page)
+
+on:
+  schedule:
+    - cron: "0 3 * * 1"   # every Monday, 03:00 UTC
+  workflow_dispatch:       # "Run workflow" button
+  push:                    # when data files are edited in the site editor
+    branches: [main]
+    paths:
+      - "data/*.json"
+      - "docs/assets/uploads/**"
+
+concurrency:
+  group: site-update
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Shrink big uploaded pictures (WebP, same look on screen)
+        run: |
+          pip install Pillow
+          python scripts/optimize_uploads.py
+
+      - name: Fetch ORCID, OpenAlex and Zenodo records
+        run: python scripts/update_papers.py
+
+      - name: Build news page and editable home page blocks
+        run: python scripts/update_site.py
+
+      - name: Test that the site still builds (stops here if it does not)
+        run: |
+          pip install -r requirements.txt
+          mkdocs build -d /tmp/site_check
+
+      - name: Commit if anything changed
+        run: |
+          if [ -n "$(git status --porcelain docs/assets/uploads data docs/publications.md docs/assets/data/papers.json docs/assets/data/gallery.json docs/news.md docs/index.md)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A docs/assets/uploads data docs/publications.md docs/assets/data/papers.json docs/assets/data/gallery.json docs/news.md docs/index.md
+            git commit -m "Update generated site data"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No changes"
+          fi
+        id: commit
+
+      # Pushes made with GITHUB_TOKEN do not start other workflows,
+      # so rebuild the site here when the list changed.
+      - name: Rebuild and deploy the site
+        if: steps.commit.outputs.changed == 'true'
+        run: |
+          mkdocs gh-deploy --force

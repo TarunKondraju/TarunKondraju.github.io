@@ -18,8 +18,8 @@
 
 **IIIT Hyderabad, Lab for Spatial Informatics** | *Senior Research Fellow, Research Assistant, & Teaching Assistant* | Jan 2013 - Feb 2022
 
-* **Senior Research Fellow** (Nov 2021 - Feb 2022): DST-funded project on satellite-based water quality (chlorophyll-a) monitoring of the Bhadra and Tungabhadra reservoirs using Sentinel-2 and Google Earth Engine.
-* **Doctoral research** (Jan 2013 - Nov 2021): modelled nutrient contamination and water quality in Nagarjuna Sagar Reservoir using Landsat and Sentinel-2 time series, coupled with SWAT watershed modelling.
+* **Senior Research Fellow** (Oct 2021 - Feb 2022): DST-funded project on satellite-based water quality (chlorophyll-a) monitoring of the Bhadra and Tungabhadra reservoirs using Sentinel-2 and Google Earth Engine.
+* **Doctoral research** (Jan 2013 - Oct 2021): modelled nutrient contamination and water quality in Nagarjuna Sagar Reservoir using Landsat and Sentinel-2 time series, coupled with SWAT watershed modelling.
 * **Research Assistant**: Western Ghats-APN Project under the OSGeo organization; capacity building of faculty members from institutions across India.
 * **Teaching Assistant**: classes and tutorials for undergraduate, graduate and research students on remote sensing data applications, vector and raster processing, GIS spatial analysis, GeoServer and Web-GIS.
 

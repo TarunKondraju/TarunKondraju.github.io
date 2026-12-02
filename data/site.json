@@ -1,0 +1,18 @@
+{
+  "hero_name": "Dr. Tarun Teja Kondraju",
+  "hero_subtitle": "Geospatial Scientist | UAV & Remote Sensing Expert | Ph.D. in Spatial Informatics",
+  "hero_pitch": "I turn satellite, drone and field-sensor data into tools that people use to manage crops, soil and water.",
+  "scholar_url": "https://scholar.google.com/citations?user=rPVbmEYAAAAJ",
+  "profile_picture": "assets/images/about.png",
+  "impact": [
+    { "value": "12+ yrs", "label": "remote sensing & GIS R&D" },
+    { "value": "1 book", "label": "on drone imaging (2026)" },
+    { "value": "24", "label": "peer-reviewed papers" },
+    { "value": "190", "label": "citations · h-index 7" },
+    { "value": "6", "label": "geospatial apps built" },
+    { "value": "5", "label": "sensor types: RGB, multispectral, hyperspectral, thermal, SAR" }
+  ],
+  "about_text": "I am a geospatial scientist with a Ph.D. in Spatial Informatics from IIIT Hyderabad, currently a post-doctoral Research Associate at the Indian Agricultural Research Institute (ICAR-IARI), New Delhi. For more than twelve years I have worked across the full chain of Earth observation – flying drones, collecting field spectra, processing satellite archives, building machine-learning and physical models, and shipping the software that puts the results in people's hands.\n\nMy work spans crop health, soil health and soil moisture, reservoir water quality and coastal ecosystems. I have built six geospatial applications – among them a Google Earth Engine platform for near-real-time crop monitoring and **DroneMapper**, a desktop drone-mapping suite comparable to Pix4D – co-authored the book *Drone Imaging and Analytics for Agriculture* (ICAR-IARI, 2026), and published 24 peer-reviewed papers. I also enjoy teaching: I have taught university students for eight years and trained faculty, scientists and working professionals across India.",
+  "about_image": "assets/images/web/fieldwork.jpg",
+  "about_image_alt": "Field work"
+}

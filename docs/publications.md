@@ -87,6 +87,19 @@
 
 1. **Kondraju, T. T.**, & Sundara, R. K. Studying the impact of precipitation on nutrient loading into the Nagarjuna Sagar Reservoir from its contributing watershed using the SWAT model. *Manuscript*.
 
+
+<!-- AUTO-PAPERS:START -->
+## Recent additions (found automatically)
+
+These records were found in ORCID, OpenAlex or Zenodo and are not in the curated lists above yet.
+
+1. Rejith, R. G., Sahoo, R. N., Kondraju, T. T., Bhandari, A., Ranjan, R. (2026). Drone-Based Hyperspectral Imaging Combined with Machine Learning for Chlorophyll Estimation in Wheat. *International Conference on Machine Intelligence for GeoAnalytics and Remote Sensing (MIGARS)*. [10.1109/migars72065.2026.11688310](https://doi.org/10.1109/migars72065.2026.11688310)
+1. [Software] Kondraju, T. T. (2026). GeoLabel Studio: a single-file browser application for multi-panel image labelling. *Zenodo*. [10.5281/zenodo.24737361](https://doi.org/10.5281/zenodo.24737361) [Code](https://github.com/TarunKondraju/Geolabel_studio)
+1. Kondraju, T. T., Rejith, R. G., Reddy, D. V., Bhandari, A., Ranjan, R., Sahoo, R. N. (2026). High-Resolution Canopy Nitrogen Retrieval Using a Novel CCC-Based RTM–MLRA Framework. [10.3390/eesp2026047010](https://doi.org/10.3390/eesp2026047010)
+1. Rejith, R. G., Sahoo, R. N., Gakhar, S., Verrelst, J., Bhandari, A., Kondraju, T. T., Ranjan, R., Meena, M. C., Dey, A., Mukherjee, J., Kumar, S., Kumar, M., et al. (2026). Optimizing canopy nitrogen retrieval in wheat from high-resolution UAV hyperspectral data using RTM-based Gaussian process regression. *Journal of Plant Nutrition*. [10.1080/01904167.2026.2736627](https://doi.org/10.1080/01904167.2026.2736627)
+1. [Dataset] Kondraju, T. (2026). Reference labels and derived tables for building-damage mapping of three Himalayan glacier and rock-ice flood cascades, Nepal, 2025 to 2026. *Zenodo*. [10.5281/zenodo.24737499](https://doi.org/10.5281/zenodo.24737499)
+1. Kondraju, T. T., Sahoo, R. N., Ramalingam, S., Rejith, R. G., Bhandari, A., Ranjan, R., Reddy, D. V. (2025). Exploring the Application of UAV-Multispectral Sensors for Proximal Imaging of Agricultural Crops. *International Electronic Conference on Sensors and Applications (ECSA)*. [10.3390/ecsa-12-26542](https://doi.org/10.3390/ecsa-12-26542)
+<!-- AUTO-PAPERS:END -->
 ---
 
 For an up-to-date citation record, see my [Google Scholar](https://scholar.google.com/citations?user=rPVbmEYAAAAJ) and [ORCID](https://orcid.org/0000-0001-7999-7592) profiles.

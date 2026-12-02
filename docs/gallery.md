@@ -1,3 +1,10 @@
+---
+hide:
+  - navigation
+  - toc
+  - path
+---
+
 # Gallery
 
 <div id="album-grid" class="album-grid">

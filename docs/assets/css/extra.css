@@ -266,3 +266,40 @@
 [data-md-color-scheme="slate"] .cta-box { background: linear-gradient(135deg, #1e2a3a 0%, #22304a 100%); }
 [data-md-color-scheme="slate"] .project-card { background-color: rgba(255,255,255,.04); }
 @media (max-width: 768px) { .md-typeset .about-text p { text-align: left; } }
+
+/* =========================================
+   News & Awards
+   ========================================= */
+.news-item {
+  display: flex; gap: 1rem; align-items: flex-start;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-left: 4px solid #1a237e; border-radius: 8px;
+  padding: .8rem 1rem; margin-bottom: .8rem; background-color: #f0f7ff;
+}
+[data-md-color-scheme="slate"] .news-item { background-color: rgba(255,255,255,.05); }
+.news-item img { width: 120px; height: 90px; object-fit: cover; border-radius: 6px; flex: 0 0 auto; }
+.news-body { display: flex; flex-direction: column; }
+.news-body p { margin: .3rem 0 0; }
+.news-date { font-size: .75rem; color: var(--md-default-fg-color--light); }
+@media (max-width: 600px) { .news-item { flex-direction: column; } .news-item img { width: 100%; height: 160px; } }
+
+/* Use the full page width on every page, like the home page: no side menus */
+@media screen and (min-width: 60em) {
+  .md-sidebar--primary, .md-sidebar--secondary { display: none !important; width: 0 !important; }
+  .md-main__inner.md-grid, .md-grid { max-width: none !important; }
+  .md-main__inner { margin-left: 0; margin-right: 0; }
+  .md-content { flex: 1 1 100% !important; max-width: none !important; margin: 0 !important; }
+  .md-content__inner { margin-left: 2rem !important; margin-right: 2rem !important; max-width: none !important; }
+}
+
+/* Project cards keep their size and spread evenly across the full width */
+.md-typeset .grid:has(> .project-card) {
+  grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
+  justify-content: stretch;
+  width: 100%;
+  box-sizing: border-box;
+  gap: 1.5rem;
+}
+@media (max-width: 760px) {
+  .md-typeset .grid:has(> .project-card) { grid-template-columns: 1fr; }
+}

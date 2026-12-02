@@ -1,8 +1,8 @@
 /* Album Grid */
 .album-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
   margin-bottom: 2rem;
 }
 
@@ -26,17 +26,17 @@
 
 .album-cover {
   width: 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 3 / 2;
   object-fit: cover;
 }
 
 .album-info {
-  padding: 1rem;
+  padding: 0.8rem 1rem 1rem;
 }
 
 .album-name {
   font-weight: bold;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   margin: 0 0 0.5rem 0;
   color: var(--md-default-fg-color);
   line-height: 1.3;
@@ -46,6 +46,7 @@
   font-size: 0.9rem;
   color: var(--md-default-fg-color--light);
   margin: 0;
+  text-align: center;
 }
 
 /* Album View */
@@ -132,3 +133,18 @@
   opacity: 1;
   border: 3px solid var(--md-primary-fg-color);
 }
+
+/* Gallery page: use the full page width, like the home page */
+.md-main__inner:has(.album-grid) { max-width: 100%; }
+.md-content__inner:has(.album-grid) { margin: 0 clamp(1rem, 4vw, 4rem) 2rem; }
+.md-content__inner:has(.album-grid) .md-content__inner { margin: 0; }
+
+/* Section headings on the gallery page */
+.md-typeset .gallery-section {
+  grid-column: 1 / -1;
+  margin: 1.5rem 0 0.2rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 2px solid var(--md-primary-fg-color);
+  font-weight: 700;
+}
+.md-typeset .gallery-section:first-child { margin-top: 0; }
