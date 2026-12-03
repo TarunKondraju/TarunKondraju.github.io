@@ -1,0 +1,421 @@
+[
+  {
+    "title": "A Hybrid Machine Learning Approach for Monitoring Wheat Crop Traits Using Proximal Hyperspectral Remote Sensing",
+    "doi": "10.3390/blsf2025054033",
+    "year": 2026,
+    "type": "conference",
+    "venue": "International Online Conference on Agriculture (IOCAG)",
+    "authors": [
+      "Rejith, R. G.",
+      "Sahoo, R. N.",
+      "Kondraju, T. T.",
+      "Bhandari, A.",
+      "Ranjan, R."
+    ],
+    "url": "https://doi.org/10.3390/blsf2025054033"
+  },
+  {
+    "title": "Drone-Based Hyperspectral Imaging Combined with Machine Learning for Chlorophyll Estimation in Wheat",
+    "doi": "10.1109/migars72065.2026.11688310",
+    "year": 2026,
+    "type": "conference",
+    "venue": "International Conference on Machine Intelligence for GeoAnalytics and Remote Sensing (MIGARS)",
+    "authors": [
+      "Rejith, R. G.",
+      "Sahoo, R. N.",
+      "Kondraju, T. T.",
+      "Bhandari, A.",
+      "Ranjan, R."
+    ],
+    "url": "https://doi.org/10.1109/migars72065.2026.11688310"
+  },
+  {
+    "title": "GeoLabel Studio: a single-file browser application for multi-panel image labelling",
+    "doi": "10.5281/zenodo.24737361",
+    "year": 2026,
+    "type": "software",
+    "venue": "Zenodo",
+    "code": "https://github.com/TarunKondraju/Geolabel_studio",
+    "authors": [
+      "Kondraju, T. T."
+    ],
+    "url": "https://doi.org/10.5281/zenodo.24737361"
+  },
+  {
+    "title": "High-Resolution Canopy Nitrogen Retrieval Using a Novel CCC-Based RTM–MLRA Framework",
+    "doi": "10.3390/eesp2026047010",
+    "year": 2026,
+    "type": "conference",
+    "venue": "",
+    "authors": [
+      "Kondraju, T. T.",
+      "Rejith, R. G.",
+      "Reddy, D. V.",
+      "Bhandari, A.",
+      "Ranjan, R.",
+      "Sahoo, R. N."
+    ],
+    "url": "https://doi.org/10.3390/eesp2026047010"
+  },
+  {
+    "title": "Optimizing canopy nitrogen retrieval in wheat from high-resolution UAV hyperspectral data using RTM-based Gaussian process regression",
+    "doi": "10.1080/01904167.2026.2736627",
+    "year": 2026,
+    "type": "journal",
+    "venue": "Journal of Plant Nutrition",
+    "authors": [
+      "Rejith, R. G.",
+      "Sahoo, R. N.",
+      "Gakhar, S.",
+      "Verrelst, J.",
+      "Bhandari, A.",
+      "Kondraju, T. T.",
+      "Ranjan, R.",
+      "Meena, M. C.",
+      "Dey, A.",
+      "Mukherjee, J.",
+      "Kumar, S.",
+      "Kumar, M.",
+      "Dhandapani, R.",
+      "Dass, A.",
+      "Chinnusamy, V."
+    ],
+    "url": "https://doi.org/10.1080/01904167.2026.2736627"
+  },
+  {
+    "title": "Reference labels and derived tables for building-damage mapping of three Himalayan glacier and rock-ice flood cascades, Nepal, 2025 to 2026",
+    "doi": "10.5281/zenodo.24737499",
+    "year": 2026,
+    "type": "dataset",
+    "venue": "Zenodo",
+    "code": "",
+    "authors": [
+      "Kondraju, T."
+    ],
+    "url": "https://doi.org/10.5281/zenodo.24737499"
+  },
+  {
+    "title": "Retrieving Canopy Chlorophyll Content from Sentinel-2 Imagery Using Google Earth Engine",
+    "doi": "10.3390/blsf2025054013",
+    "year": 2026,
+    "type": "conference",
+    "venue": "International Online Conference on Agriculture (IOCAG)",
+    "authors": [
+      "Kondraju, T. T.",
+      "Sahoo, R. N.",
+      "Rejith, R. G.",
+      "Bhandari, A.",
+      "Ranjan, R.",
+      "Reddy, D. V.",
+      "Ramalingam, S."
+    ],
+    "url": "https://doi.org/10.3390/blsf2025054013"
+  },
+  {
+    "title": "Drone-Based Multispectral Imaging for Precision Monitoring of Crop Growth Variables",
+    "doi": "10.3390/blsf2025041010",
+    "year": 2025,
+    "type": "conference",
+    "venue": "International Electronic Conference on Agronomy (IECAG)",
+    "authors": [
+      "Reddy, D. V. S. C.",
+      "Sahoo, R. N.",
+      "Kondraju, T. T.",
+      "Rejith, R. G.",
+      "Ranjan, R.",
+      "Bhandari, A.",
+      "Moursy, A. R.",
+      "Tripathi, S. C.",
+      "Kumar, N."
+    ],
+    "url": "https://doi.org/10.3390/blsf2025041010"
+  },
+  {
+    "title": "Estimating Leaf Area Index of Wheat Using UAV-Hyperspectral Remote Sensing and Machine Learning",
+    "doi": "10.3390/blsf2025041011",
+    "year": 2025,
+    "type": "conference",
+    "venue": "International Electronic Conference on Agronomy (IECAG)",
+    "authors": [
+      "Rejith, R. G.",
+      "Sahoo, R. N.",
+      "Ranjan, R.",
+      "Kondraju, T. T.",
+      "Bhandari, A.",
+      "Gakhar, S."
+    ],
+    "url": "https://doi.org/10.3390/blsf2025041011"
+  },
+  {
+    "title": "Exploring the Application of UAV-Multispectral Sensors for Proximal Imaging of Agricultural Crops",
+    "doi": "10.3390/ecsa-12-26542",
+    "year": 2025,
+    "type": "conference",
+    "venue": "International Electronic Conference on Sensors and Applications (ECSA)",
+    "authors": [
+      "Kondraju, T. T.",
+      "Sahoo, R. N.",
+      "Ramalingam, S.",
+      "Rejith, R. G.",
+      "Bhandari, A.",
+      "Ranjan, R.",
+      "Reddy, D. V."
+    ],
+    "url": "https://doi.org/10.3390/ecsa-12-26542"
+  },
+  {
+    "title": "Generation of Synthetic Hyperspectral Image Cube for Mapping Soil Organic Carbon Using Proximal Remote Sensing",
+    "doi": "10.3390/eesp2025036003",
+    "year": 2025,
+    "type": "conference",
+    "venue": "",
+    "authors": [
+      "Rejith, R. G.",
+      "Sahoo, R. N.",
+      "Kondraju, T. T.",
+      "Bhandari, A.",
+      "Ranjan, R.",
+      "Moursy, A. R."
+    ],
+    "url": "https://doi.org/10.3390/eesp2025036003"
+  },
+  {
+    "title": "Scaling-up plant chlorophyll retrieval from proximal to UAV-borne hyperspectral data using a Gaussian process hybrid model",
+    "doi": "10.1080/01431161.2025.2546152",
+    "year": 2025,
+    "type": "journal",
+    "venue": "International Journal of Remote Sensing",
+    "authors": [
+      "Sahoo, R. N.",
+      "Rejith, R. G.",
+      "Kondraju, T. T.",
+      "Ranjan, R.",
+      "Bhandari, A.",
+      "Gakhar, S.",
+      "Asim, M.",
+      "Verrelst, J.",
+      "Kaur, R.",
+      "Singh, T.",
+      "Dass, A."
+    ],
+    "url": "https://doi.org/10.1080/01431161.2025.2546152"
+  },
+  {
+    "title": "Soil Moisture Mapping Using Sentinel-1 SAR Data and Cloud-Based Regression Modeling on Google Earth Engine",
+    "doi": "10.3390/eesp2025036009",
+    "year": 2025,
+    "type": "conference",
+    "venue": "",
+    "authors": [
+      "Kondraju, T. T.",
+      "Ramalingam, S.",
+      "Rejith, R. G.",
+      "Bhandari, A.",
+      "Sahoo, R. N.",
+      "Ranjan, R."
+    ],
+    "url": "https://doi.org/10.3390/eesp2025036009"
+  },
+  {
+    "title": "Estimation of wheat biophysical variables through UAV hyperspectral remote sensing using machine learning and radiative transfer models",
+    "doi": "10.1016/j.compag.2024.108942",
+    "year": 2024,
+    "type": "journal",
+    "venue": "Computers and Electronics in Agriculture",
+    "authors": [
+      "Sahoo, R. N.",
+      "Rejith, R. G.",
+      "Gakhar, S.",
+      "Verrelst, J.",
+      "Ranjan, R.",
+      "Kondraju, T. T.",
+      "Meena, M. C.",
+      "Mukherjee, J.",
+      "Dass, A.",
+      "Kumar, S.",
+      "Kumar, M.",
+      "Dhandapani, R.",
+      "Chinnusamy, V."
+    ],
+    "url": "https://doi.org/10.1016/j.compag.2024.108942"
+  },
+  {
+    "title": "Examining chlorophyll-a concentrations in tropical reservoirs under various land use changes using Sentinel – 2 and Google Earth engine – Bhadra and Tungabhadra, India",
+    "doi": "10.1016/j.jconhyd.2024.104388",
+    "year": 2024,
+    "type": "journal",
+    "venue": "Journal of Contaminant Hydrology",
+    "authors": [
+      "Latwal, A.",
+      "Kondraju, T. T.",
+      "Rehana, S.",
+      "Rajan, K. S."
+    ],
+    "url": "https://doi.org/10.1016/j.jconhyd.2024.104388"
+  },
+  {
+    "title": "Monitoring cropland LAI using Gaussian Process Regression and sentinel – 2 surface reflectance data in Google Earth Engine",
+    "doi": "10.1080/01431161.2024.2370503",
+    "year": 2024,
+    "type": "journal",
+    "venue": "International Journal of Remote Sensing",
+    "authors": [
+      "Sahoo, R. N.",
+      "Kondraju, T. T.",
+      "Rejith, R. G.",
+      "Verrelst, J.",
+      "Ranjan, R.",
+      "Gakhar, S.",
+      "Bhandari, A.",
+      "Chinnusamy, V."
+    ],
+    "url": "https://doi.org/10.1080/01431161.2024.2370503"
+  },
+  {
+    "title": "Studying The Impact of Precipitation On Nutrient Loading into The Nagarjuna Sagar Reservoir from Contributing Watershed Using the SWAT model",
+    "doi": "10.21203/rs.3.rs-4408742/v1",
+    "year": 2024,
+    "type": "preprint",
+    "venue": "Research Square",
+    "authors": [
+      "Kondraju, T. T.",
+      "Sundara, R. K."
+    ],
+    "url": "https://doi.org/10.21203/rs.3.rs-4408742/v1"
+  },
+  {
+    "title": "Optimizing the Retrieval of Wheat Crop Traits from UAV-Borne Hyperspectral Image with Radiative Transfer Modelling Using Gaussian Process Regression",
+    "doi": "10.3390/rs15235496",
+    "year": 2023,
+    "type": "journal",
+    "venue": "Remote Sensing",
+    "authors": [
+      "Sahoo, R. N.",
+      "Gakhar, S.",
+      "Rejith, R. G.",
+      "Verrelst, J.",
+      "Ranjan, R.",
+      "Kondraju, T. T.",
+      "Meena, M. C.",
+      "Mukherjee, J.",
+      "Daas, A.",
+      "Kumar, S.",
+      "Kumar, M.",
+      "Dhandapani, R.",
+      "Chinnusamy, V."
+    ],
+    "url": "https://doi.org/10.3390/rs15235496"
+  },
+  {
+    "title": "UAV Sensing of Rice for Precision Nitrogen Monitoring",
+    "doi": "10.5281/zenodo.10399017",
+    "year": 2023,
+    "type": "other",
+    "venue": "Zenodo",
+    "code": "",
+    "authors": [
+      "Gakhar, S.",
+      "Sahoo, R. N.",
+      "R.G., R.",
+      "Kondraju, T. T.",
+      "Ranjan, R."
+    ],
+    "url": "https://doi.org/10.5281/zenodo.10399017"
+  },
+  {
+    "title": "UAV-Based Retrieval Of Wheat Canopy Chlorophyll Content Using A Hybrid Machine Learning Approach",
+    "doi": "10.1109/ingarss59135.2023.10490330",
+    "year": 2023,
+    "type": "conference",
+    "venue": "IEEE India Geoscience and Remote Sensing Symposium (InGARSS)",
+    "authors": [
+      "Rejith, R. G.",
+      "Sahoo, R. N.",
+      "Verrelst, J.",
+      "Ranjan, R.",
+      "Gakhar, S.",
+      "Anand, A.",
+      "Kondraju, T. T.",
+      "Kumar, S.",
+      "Kumar, M.",
+      "Dhandapani, R."
+    ],
+    "url": "https://doi.org/10.1109/ingarss59135.2023.10490330"
+  },
+  {
+    "title": "Impact of Bengaluru Urban Growth on its Lakes",
+    "doi": "10.1109/m2garss52314.2022.9840084",
+    "year": 2022,
+    "type": "conference",
+    "venue": "IEEE Mediterranean and Middle-East Geoscience and Remote Sensing Symposium (M2GARSS)",
+    "authors": [
+      "Manoharan, S.",
+      "Kondraju, T. T."
+    ],
+    "url": "https://doi.org/10.1109/m2garss52314.2022.9840084"
+  },
+  {
+    "title": "A comparative study of atmospheric and water column correction using various algorithms on Landsat imagery to identify Coral Reefs",
+    "doi": "10.1016/j.rsma.2021.102082",
+    "year": 2021,
+    "type": "journal",
+    "venue": "Regional Studies in Marine Science",
+    "authors": [
+      "Kondraju, T. T.",
+      "Mandla, V. R.",
+      "Chokkavarapu, N.",
+      "Peddinti, V. S. S."
+    ],
+    "url": "https://doi.org/10.1016/j.rsma.2021.102082"
+  },
+  {
+    "title": "Excessive fertilizer usage drives agriculture growth but depletes water quality",
+    "doi": "10.5194/isprs-annals-iv-3-w1-17-2019",
+    "year": 2019,
+    "type": "journal",
+    "venue": "ISPRS annals of the photogrammetry, remote sensing and spatial information sciences",
+    "authors": [
+      "Kondraju, T. T.",
+      "Rajan, K. S."
+    ],
+    "url": "https://doi.org/10.5194/isprs-annals-iv-3-w1-17-2019"
+  },
+  {
+    "title": "Water Quality in Inland Water Bodies: Hostage to the Intensification of Anthropogenic Land Uses",
+    "doi": "10.1007/s12524-019-01033-2",
+    "year": 2019,
+    "type": "journal",
+    "venue": "Journal of the Indian Society of Remote Sensing",
+    "authors": [
+      "Kondraju, T. T.",
+      "Rajan, K. S."
+    ],
+    "url": "https://doi.org/10.1007/s12524-019-01033-2"
+  },
+  {
+    "title": "Understanding the behaviour of contamination spread in nagarjuna sagar reservoir using temporal landsat data",
+    "doi": "10.5194/isprsarchives-xli-b8-343-2016",
+    "year": 2016,
+    "type": "journal",
+    "venue": "The international archives of the photogrammetry, remote sensing and spatial information sciences/International archives of the photogrammetry, remote sensing and spatial information sciences",
+    "authors": [
+      "Kondraju, T. T.",
+      "Rajan, K. S."
+    ],
+    "url": "https://doi.org/10.5194/isprsarchives-xli-b8-343-2016"
+  },
+  {
+    "title": "Evaluation of various image classification techniques on Landsat to identify coral reefs",
+    "doi": "10.1080/19475705.2013.802748",
+    "year": 2013,
+    "type": "journal",
+    "venue": "Geomatics Natural Hazards and Risk",
+    "authors": [
+      "Kondraju, T. T.",
+      "Mandla, V. R.",
+      "Mahendra, R. S.",
+      "Kumar, T. K."
+    ],
+    "url": "https://doi.org/10.1080/19475705.2013.802748"
+  }
+]
