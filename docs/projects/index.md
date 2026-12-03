@@ -89,6 +89,18 @@ A comprehensive, Python-based photogrammetry application developed as a robust, 
 </div>
 
 <div class="project-card" markdown>
+![](../assets/images/web/geolabel-thumb.jpg){ loading=lazy }
+
+**[GeoLabel Studio](geolabel-studio.md)**
+
+A single-file, browser-based tool for labelling before and after satellite images and other multi-panel imagery, with no installation or account needed.
+
+`JavaScript` `Remote Sensing` `Image Labelling`
+
+[View Project →](geolabel-studio.md){ .md-button }
+</div>
+
+<div class="project-card" markdown>
 ![](../assets/images/web/edgeprocessing-thumb.jpg){ loading=lazy }
 
 **[EdgeProcessing](edgeprocessing.md)**

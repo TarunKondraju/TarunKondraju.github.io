@@ -25,9 +25,9 @@ hide:
 <div class="impact-row">
   <div class="impact"><strong>12+ yrs</strong><span>remote sensing &amp; GIS R&amp;D</span></div>
   <div class="impact"><strong>1 book</strong><span>on drone imaging (2026)</span></div>
-  <div class="impact"><strong>24</strong><span>peer-reviewed papers</span></div>
+  <div class="impact"><strong>28</strong><span>peer-reviewed papers</span></div>
   <div class="impact"><strong>190</strong><span>citations · h-index 7</span></div>
-  <div class="impact"><strong>6</strong><span>geospatial apps built</span></div>
+  <div class="impact"><strong>7</strong><span>geospatial apps built</span></div>
   <div class="impact"><strong>5</strong><span>sensor types: RGB, multispectral, hyperspectral, thermal, SAR</span></div>
 </div>
 <!-- IMPACT:END -->
@@ -54,7 +54,7 @@ The award recognises the lab&#x27;s work in drone remote sensing, big data analy
   <div class="about-text">
     <p>I am a geospatial scientist with a Ph.D. in Spatial Informatics from IIIT Hyderabad, currently a post-doctoral Research Associate at the Indian Agricultural Research Institute (ICAR-IARI), New Delhi. For more than twelve years I have worked across the full chain of Earth observation – flying drones, collecting field spectra, processing satellite archives, building machine-learning and physical models, and shipping the software that puts the results in people&#x27;s hands.</p>
 
-    <p>My work spans crop health, soil health and soil moisture, reservoir water quality and coastal ecosystems. I have built six geospatial applications – among them a Google Earth Engine platform for near-real-time crop monitoring and <strong>DroneMapper</strong>, a desktop drone-mapping suite comparable to Pix4D – co-authored the book <em>Drone Imaging and Analytics for Agriculture</em> (ICAR-IARI, 2026), and published 24 peer-reviewed papers. I also enjoy teaching: I have taught university students for eight years and trained faculty, scientists and working professionals across India.</p>
+    <p>My work spans crop health, soil health and soil moisture, reservoir water quality and coastal ecosystems. I have built seven geospatial applications – among them a Google Earth Engine platform for near-real-time crop monitoring and <strong>DroneMapper</strong>, a desktop drone-mapping suite comparable to Pix4D – co-authored the book <em>Drone Imaging and Analytics for Agriculture</em> (ICAR-IARI, 2026), and published 28 peer-reviewed papers. I also enjoy teaching: I have taught university students for eight years and trained faculty, scientists and working professionals across India.</p>
   </div>
 
   <div class="about-image">
@@ -256,6 +256,18 @@ An analytical tool designed to assess crop health traits from massive volumes of
 A robust, open-source Python photogrammetry application for drone imagery.
 
 [View Project →](projects/dronemapper.md){ .md-button }
+
+</div>
+
+<div class="project-card" markdown>
+
+![](assets/images/web/geolabel-thumb.jpg){ loading=lazy }
+
+**[GeoLabel Studio](projects/geolabel-studio.md)**
+
+A single-file browser tool for labelling before and after satellite images, with no installation.
+
+[View Project →](projects/geolabel-studio.md){ .md-button }
 
 </div>
 

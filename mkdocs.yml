@@ -87,6 +87,7 @@ nav:
     - "PUSAMIA": projects/pusamia.md
     - "PUSA eCMS": projects/pusaecms.md
     - "DroneMapper": projects/dronemapper.md
+    - "GeoLabel Studio": projects/geolabel-studio.md
     - "EdgeProcessing": projects/edgeprocessing.md
   - Publications: publications.md
   - News and Activities: news.md

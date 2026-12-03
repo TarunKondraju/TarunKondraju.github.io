@@ -143,31 +143,112 @@ def squash(t):
     return re.sub(r"[^a-z0-9]+", "", html.unescape(t or "").lower())
 
 
-def render_new(papers):
-    """Markdown block for records that are NOT already in the curated list."""
-    if not papers:
-        return ""
-    lines = ["## Recent additions (found automatically)", "",
-             "These records were found in ORCID, OpenAlex or Zenodo and are not in the curated lists above yet.", ""]
-    for p in papers:
-        au = p["authors"]
-        au_s = ", ".join(au[:12]) + (", et al." if len(au) > 12 else "")
-        tag = {"dataset": "[Dataset] ", "software": "[Software] "}.get(p["type"], "")
-        head = f"{au_s} ({p['year']}). " if au_s and p["year"] else (f"({p['year']}). " if p["year"] else "")
-        venue = f" *{p['venue']}*." if p.get("venue") else ""
-        link = f" [{p['doi']}]({p['url']})" if p["doi"] else ""
-        code = f" [Code]({p['code']})" if p.get("code") else ""
-        lines.append(f"1. {tag}{head}{p['title'].rstrip('.')}.{venue}{link}{code}")
-    return "\n".join(lines)
+SECTION_FOR = {"journal": "## Peer-Reviewed Journal Articles",
+               "conference": "## Conference Papers and Proceedings",
+               "dataset": "## Datasets and Software",
+               "software": "## Datasets and Software",
+               "preprint": "## Manuscripts"}
+MANUSCRIPTS = "## Manuscripts"
 
 
-def replace_between(path, name, new):
-    start, end = f"<!-- {name}:START -->", f"<!-- {name}:END -->"
-    s = path.read_text(encoding="utf-8")
-    a, b = s.find(start), s.find(end)
-    if a == -1 or b == -1 or b < a:
-        sys.exit(f"Marker {name} not found in {path.name}; nothing written.")
-    path.write_text(s[:a + len(start)] + "\n" + new + "\n" + s[b:], encoding="utf-8")
+def entry_line(p):
+    """One numbered reference line in the style of the curated lists."""
+    au = p["authors"]
+    if len(au) > 12:
+        au_s = ", ".join(au[:12]) + ", et al."
+    elif len(au) > 1:
+        au_s = ", ".join(au[:-1]) + ", & " + au[-1]
+    else:
+        au_s = ", ".join(au)
+    au_s = re.sub(r"\bKondraju, T\.(?: T\.)?", lambda m: f"**{m.group(0)}**", au_s)
+    tag = {"dataset": "[Dataset] ", "software": "[Software] "}.get(p["type"], "")
+    head = f"{au_s} ({p['year']}). " if au_s and p["year"] else (f"({p['year']}). " if p["year"] else "")
+    venue = f" *{p['venue']}*." if p.get("venue") else ""
+    link = f" [{p['doi']}]({p['url']})" if p["doi"] else ""
+    code = f" [Code]({p['code']})" if p.get("code") else ""
+    return f"1. {tag}{head}{p['title'].rstrip('.')}.{venue}{link}{code}"
+
+
+def section_bounds(lines, heading):
+    """(start, end) line indexes of a '## ' section, or None."""
+    if heading not in lines:
+        return None
+    i = lines.index(heading)
+    end = next((k for k in range(i + 1, len(lines)) if lines[k].startswith("## ") or lines[k].startswith("---")), len(lines))
+    return i, end
+
+
+def add_entry(lines, p):
+    """Insert one record under its section and year heading, creating either if needed."""
+    heading = SECTION_FOR[p["type"]]
+    bounds = section_bounds(lines, heading)
+    if bounds is None:
+        pos = lines.index(MANUSCRIPTS) if MANUSCRIPTS in lines else next(
+            (k for k in range(len(lines)) if lines[k].startswith("---")), len(lines))
+        lines[pos:pos] = [heading, ""]
+        bounds = section_bounds(lines, heading)
+    i, end = bounds
+    text = entry_line(p)
+    years = [(k, int(lines[k][4:])) for k in range(i + 1, end) if re.fullmatch(r"### \d{4}", lines[k])]
+    if not years and heading == MANUSCRIPTS:        # no year headings here: append at the end of the section
+        k = end
+        while k > i + 1 and not lines[k - 1].strip():
+            k -= 1
+        lines[k:k] = ["", text] if lines[k - 1].strip() else [text]
+        return
+    year = p["year"] or 0
+    same = [k for k, y in years if y == year]
+    if same:
+        k0 = same[0]
+        nxt = next((k for k, _ in years if k > k0), end)
+        k = nxt
+        while k > k0 + 1 and not lines[k - 1].strip():
+            k -= 1
+        lines[k:k] = [text]
+        return
+    before = next((k for k, y in years if y < year), None)
+    pos = before if before is not None else end
+    block = [f"### {year}", "", text, ""]
+    if before is None:                              # after the last year block
+        while pos > i + 1 and not lines[pos - 1].strip():
+            pos -= 1
+        block = [""] + block[:-1] + [""]
+    lines[pos:pos] = block
+
+
+def count_entries(lines, heading):
+    b = section_bounds(lines, heading)
+    if not b:
+        return 0
+    return sum(1 for k in range(b[0] + 1, b[1]) if re.match(r"^\d+\.\s", lines[k].strip()))
+
+
+def refresh_counts(page):
+    """Update the numbers in the publications stats line and on the home page."""
+    lines = page.split("\n")
+    j = count_entries(lines, SECTION_FOR["journal"])
+    c = count_entries(lines, SECTION_FOR["conference"])
+    d = count_entries(lines, SECTION_FOR["dataset"])
+    for k, ln in enumerate(lines):
+        if "journal articles" in ln and "conference papers" in ln:
+            ln = re.sub(r"\*\*\d+\*\* journal articles", f"**{j}** journal articles", ln)
+            ln = re.sub(r"\*\*\d+\*\* conference papers", f"**{c}** conference papers", ln)
+            if d:
+                if "datasets and software" in ln:
+                    ln = re.sub(r"\*\*\d+\*\* datasets and software", f"**{d}** datasets and software", ln)
+                else:
+                    ln = re.sub(r"(conference papers)", r"\1 &nbsp;·&nbsp; " + f"**{d}** datasets and software", ln, count=1)
+            lines[k] = ln
+            break
+    site_path = ROOT / "data/site.json"
+    if site_path.exists():
+        raw = site_path.read_text(encoding="utf-8")
+        total = j + c
+        new = re.sub(r'("value":\s*")\d+("\s*,\s*"label":\s*"peer-reviewed papers")', rf"\g<1>{total}\g<2>", raw)
+        new = re.sub(r"published \d+ peer-reviewed papers", f"published {total} peer-reviewed papers", new)
+        if new != raw:
+            site_path.write_text(new, encoding="utf-8")
+    return "\n".join(lines), j, c, d
 
 
 def main():
@@ -193,11 +274,13 @@ def main():
     (ROOT / "docs/assets/data/papers.json").write_text(
         json.dumps(papers, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    # Only list what the hand-curated page does not already contain.
-    page = (ROOT / "docs/publications.md").read_text(encoding="utf-8")
-    a, b = page.find("<!-- AUTO-PAPERS:START -->"), page.find("<!-- AUTO-PAPERS:END -->")
-    curated_text = page[:a] + page[b:] if a != -1 and b != -1 else page
-    curated_lines = [squash(x) for x in curated_text.splitlines() if re.match(r"^\d+\.\s", x.strip())]
+    # File what the page does not already contain under its year; never overwrite hand-written text.
+    page_path = ROOT / "docs/publications.md"
+    raw_page = page_path.read_text(encoding="utf-8")
+    page = raw_page.replace("\r\n", "\n")
+    # Retire the old automatic block (markers and heading) if an earlier run left it.
+    page = re.sub(r"<!-- AUTO-PAPERS:START -->.*?<!-- AUTO-PAPERS:END -->\n?", "", page, flags=re.S)
+    curated_lines = [squash(x) for x in page.splitlines() if re.match(r"^\d+\.\s", x.strip())]
 
     def already_listed(title):
         """Same paper if >=80% of the title characters appear in order in one curated line."""
@@ -209,8 +292,24 @@ def main():
         return False
 
     new = [p for p in papers if not already_listed(p["title"])]
-    replace_between(ROOT / "docs/publications.md", "AUTO-PAPERS", render_new(new))
-    print(f"{len(papers)} records found, {len(new)} not yet in the curated list")
+    lines = page.split("\n")
+    added, skipped = [], []
+    for p in sorted(new, key=lambda p: (p["year"], p["title"].lower())):
+        if p["type"] in SECTION_FOR:
+            add_entry(lines, p)
+            added.append(p)
+        else:
+            skipped.append(p)
+    page, j, c, d = refresh_counts("\n".join(lines))
+    if page != raw_page.replace("\r\n", "\n"):
+        page_path.write_text(page.replace("\n", "\r\n") if "\r\n" in raw_page else page, encoding="utf-8")
+    print(f"{len(papers)} records found, {len(added)} added to the page; "
+          f"now {j} journal, {c} conference, {d} datasets and software")
+    for p in added:
+        if p["type"] == "software":
+            print(f"NEW SOFTWARE needs a project page and a Products Developed entry: {p['title']} ({p['doi']})")
+    for p in skipped:
+        print(f"NOT FILED (type {p['type']}): {p['title']} ({p['doi']})")
 
 
 if __name__ == "__main__":

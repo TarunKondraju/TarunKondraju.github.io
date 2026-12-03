@@ -7,7 +7,8 @@ Owner: Dr. Tarun Teja Kondraju. Always use the full name. Treat email, LinkedIn 
 - This repo (`TarunKondraju/TarunKondraju.github.io`) is the REAL site. The trial copy is `TarunKondraju/site-trial`; try changes there first.
 
 ## What updates by itself (weekly, Mondays, and on demand: Actions > "Update site data")
-- `scripts/update_papers.py`: papers from ORCID, OpenAlex and Zenodo into the "Recent additions" block of `docs/publications.md` and `docs/assets/data/papers.json`.
+- `scripts/update_papers.py`: new papers, datasets and software from ORCID, OpenAlex and Zenodo are filed under their year in `docs/publications.md` (journal, conference, "Datasets and Software"), the counts on the Publications and home pages are refreshed, and `docs/assets/data/papers.json` is updated. There is no "found automatically" section.
+- A new SOFTWARE record also needs a project page (`docs/projects/<name>.md` with a screenshot and the GitHub link), a card in `docs/projects/index.md` and `docs/index.md`, a nav entry in `mkdocs.yml`, a bullet under Products Developed in `docs/experience.md`, and `geospatial apps built` in `data/site.json` +1. The script prints "NEW SOFTWARE" when it files one; the Monday task drafts these and publishes after approval.
 - `scripts/update_site.py`: builds `docs/news.md` and the home-page blocks from `data/site.json`, `data/news.json` and ORCID distinctions.
 - Hand-written text outside the marker comments is never overwritten.
 
