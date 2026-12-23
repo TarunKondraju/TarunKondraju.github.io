@@ -1,0 +1,108 @@
+# Site editor (Decap CMS). Open https://tarunkondraju.github.io/admin/
+# One-time login setup: see ADMIN_SETUP.md in the repository root.
+
+backend:
+  name: github
+  repo: TarunKondraju/TarunKondraju.github.io
+  branch: main
+  base_url: https://sveltia-cms-auth.tarun-kondraju.workers.dev
+
+# New uploads go here. "Choose an image" also lists everything already in this folder.
+media_folder: docs/assets/uploads
+public_folder: assets/uploads
+
+site_url: https://tarunkondraju.github.io/
+display_url: https://tarunkondraju.github.io/
+publish_mode: simple   # Publish = save straight to the live site
+locale: en
+
+# For testing on your own computer: run "npx decap-server" and uncomment.
+# local_backend: true
+
+collections:
+  - name: site
+    label: "Home page and About"
+    files:
+      - name: main
+        label: "Name, pictures, numbers and About text"
+        file: data/site.json
+        format: json
+        fields:
+          - { name: hero_name, label: "Name", widget: string }
+          - { name: hero_subtitle, label: "Title line under the name", widget: string }
+          - { name: hero_pitch, label: "One-sentence pitch", widget: text }
+          - { name: scholar_url, label: "Google Scholar link", widget: string }
+          - { name: profile_picture, label: "Main picture (round photo at the top)", widget: image, choose_url: false,
+              hint: "Upload a new picture or pick one already uploaded." }
+          - label: "Numbers row under the banner"
+            name: impact
+            widget: list
+            summary: "{{fields.value}} - {{fields.label}}"
+            fields:
+              - { name: value, label: "Big number or text", widget: string }
+              - { name: label, label: "Small caption", widget: string }
+          - { name: about_text, label: "About me text", widget: text,
+              hint: "Leave an empty line between paragraphs. Use **bold** and *italic* if needed." }
+          - { name: about_image, label: "Picture next to the About text", widget: image, choose_url: false }
+          - { name: about_image_alt, label: "Short description of that picture", widget: string, required: false }
+
+  - name: news
+    label: "News and Activities"
+    files:
+      - name: news
+        label: "News and Activities list"
+        file: data/news.json
+        format: json
+        fields:
+          - label: "Items (newest are shown first automatically)"
+            name: items
+            widget: list
+            summary: "{{fields.date}} - {{fields.title}}"
+            add_to_top: true
+            fields:
+              - { name: date, label: "Date", widget: string, hint: "Format YYYY-MM-DD, for example 2026-12-01" }
+              - { name: title, label: "Title", widget: string }
+              - { name: text, label: "Short description (optional)", widget: text, required: false }
+              - { name: image, label: "Picture (optional)", widget: image, required: false, choose_url: false }
+              - { name: link, label: "Link (optional)", widget: string, required: false }
+
+  - name: gallery
+    label: "Gallery photos"
+    files:
+      - name: gallery
+        label: "Gallery photos (one row per photo)"
+        file: docs/assets/data/gallery.json
+        format: json
+        fields:
+          - label: "Photos. Photos with the same Album name appear together in one album."
+            name: photos
+            widget: list
+            summary: "{{fields.event}} - {{fields.name}}"
+            add_to_top: true
+            fields:
+              - { name: src, label: "Photo", widget: image, choose_url: false }
+              - { name: event, label: "Album name", widget: string, hint: "Same name = same album, e.g. Training at CIFE Mumbai" }
+              - { name: name, label: "Caption", widget: string, required: false }
+              - { name: date, label: "Date", widget: string, required: false, hint: "YYYY-MM-DD, or just YYYY-MM" }
+              - { name: place, label: "Place", widget: string, required: false }
+
+  - name: papers
+    label: "Papers"
+    files:
+      - name: manual
+        label: "Extra papers that are not found automatically"
+        file: data/papers_manual.json
+        format: json
+        fields:
+          - label: "Papers"
+            name: items
+            widget: list
+            summary: "{{fields.year}} - {{fields.title}}"
+            fields:
+              - { name: title, label: "Title", widget: string }
+              - { name: authors, label: "Authors (one per line, as: Surname, A. B.)", widget: list, field: { name: author, label: Author, widget: string } }
+              - { name: venue, label: "Journal or conference", widget: string }
+              - { name: year, label: "Year", widget: number, value_type: int }
+              - { name: type, label: "Type", widget: select, options: [journal, conference, preprint, dataset, software, chapter, book, other] }
+              - { name: doi, label: "DOI (leave empty if none)", widget: string, required: false }
+              - { name: url, label: "Link if no DOI", widget: string, required: false }
