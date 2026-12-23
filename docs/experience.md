@@ -32,6 +32,7 @@
 
 ## Invited Talks & Resource Person Roles
 
+* **DeployAI 2026 Winter School, IIT Ropar** – Resource Person for the programme on Sensors and Sensing for End-to-End Deployable AI in Agriculture; trained students in UAV mission planning and data analysis (21 Dec 2026).
 * **Guest Lecture:** UAV Mission Planning, Data Acquisition (RGB, Multispectral, Hyperspectral, Thermal) and Analytics for Precision Agriculture – Invited Speaker (18 Dec 2025).
 * **Training-cum-Workshop on Drone Technology and Its Application** – ICAR-CIFRI, Barrackpore & ICAR-IARI, New Delhi – Invited Speaker on drone-based imaging spectrometry for precision agriculture (11 Dec 2024).
 * **Training Programme on Drone Technology & Its Applications in Agriculture** – for scientists, academicians, research scholars and PG/Ph.D. students – Invited Resource Person; delivered a lecture and wrote an 8-page training manual chapter (2–3 Dec 2024).
