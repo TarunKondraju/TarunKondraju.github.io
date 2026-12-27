@@ -17,9 +17,21 @@ A comprehensive website for Vedic and KP system based astrology predictions and 
 </div>
 
 <div class="project-card" markdown>
+
+**[PRABHA](prabha.md)**
+
+No-code desktop software that combines PROSAIL and machine learning to map LAI, canopy nitrogen and chlorophyll from Sentinel-2 and drone images.
+
+`Python` `PROSAIL` `Machine Learning`
+
+[View Project →](prabha.md){ .md-button }
+
+</div>
+
+<div class="project-card" markdown>
 ![](../assets/images/web/pusaecms-desktop-thumb.jpg){ loading=lazy }
 
-**[PUSA eCMS Desktop](pusaecms-desktop.md)**
+**[DRISHTI](pusaecms-desktop.md)**
 
 The PUSA Cloud-based Crop Monitoring System (PUSA eCMS) Desktop is a dynamic, multi-backend application that streams satellite imagery from Google Earth Engine, Planetary Computer, and Copernicus Data Space. It generates multi-band Layerstacks and calculates Biophysical models (LAI, CCC, CWC) on the fly using Gaussian Process Regressors.
 
@@ -79,7 +91,7 @@ An analytical tool designed to assess crop health traits from massive volumes of
 <div class="project-card" markdown>
 ![](../assets/images/web/fieldmapper-thumb.jpg){ loading=lazy }
 
-**[DroneMapper](dronemapper.md)**
+**[UDAAN](dronemapper.md)**
 
 A comprehensive, Python-based photogrammetry application developed as a robust, open-source alternative to proprietary UAV data processing software like Pix4D and Agisoft Metashape. It is engineered to process raw drone imagery and generate survey-grade 3D outputs (DSM, DTM, Point Clouds) alongside highly accurate orthomosaics across RGB, multispectral, and thermal sensor datasets.
 

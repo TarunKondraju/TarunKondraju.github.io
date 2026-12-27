@@ -80,13 +80,14 @@ nav:
   - Projects:
     - "All Projects": projects/index.md
     - "TrikaalGuru": projects/trikaalguru.md
-    - "PUSA eCMS Desktop": projects/pusaecms-desktop.md
+    - "PRABHA": projects/prabha.md
+    - "DRISHTI": projects/pusaecms-desktop.md
     - "Civ 5 AI Advisor": projects/civ5-ai-advisor.md
     - "PAUDHA": projects/paudha.md
     - "VASUDHA": projects/vasudha.md
     - "PUSAMIA": projects/pusamia.md
     - "PUSA eCMS": projects/pusaecms.md
-    - "DroneMapper": projects/dronemapper.md
+    - "UDAAN": projects/dronemapper.md
     - "Field Crop Mapper": projects/field-crop-mapper.md
     - "GeoLabel Studio": projects/geolabel-studio.md
     - "EdgeProcessing": projects/edgeprocessing.md

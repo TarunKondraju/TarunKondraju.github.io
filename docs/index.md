@@ -27,7 +27,7 @@ hide:
   <div class="impact"><strong>1 book</strong><span>on drone imaging (2026)</span></div>
   <div class="impact"><strong>28</strong><span>peer-reviewed papers</span></div>
   <div class="impact"><strong>190</strong><span>citations · h-index 7</span></div>
-  <div class="impact"><strong>8</strong><span>geospatial apps built</span></div>
+  <div class="impact"><strong>9</strong><span>geospatial apps built</span></div>
   <div class="impact"><strong>5</strong><span>sensor types: RGB, multispectral, hyperspectral, thermal, SAR</span></div>
 </div>
 <!-- IMPACT:END -->
@@ -54,7 +54,7 @@ The award recognises the lab&#x27;s work in drone remote sensing, big data analy
   <div class="about-text">
     <p>I am a geospatial scientist with a Ph.D. in Spatial Informatics from IIIT Hyderabad, currently a post-doctoral Research Associate at the Indian Agricultural Research Institute (ICAR-IARI), New Delhi. For more than twelve years I have worked across the full chain of Earth observation – flying drones, collecting field spectra, processing satellite archives, building machine-learning and physical models, and shipping the software that puts the results in people&#x27;s hands.</p>
 
-    <p>My work spans crop health, soil health and soil moisture, reservoir water quality and coastal ecosystems. I have built eight geospatial applications – among them a Google Earth Engine platform for near-real-time crop monitoring and <strong>DroneMapper</strong>, a desktop drone-mapping suite comparable to Pix4D – co-authored the book <em>Drone Imaging and Analytics for Agriculture</em> (ICAR-IARI, 2026), and published 28 peer-reviewed papers. I also enjoy teaching: I have taught university students for eight years and trained faculty, scientists and working professionals across India.</p>
+    <p>My work spans crop health, soil health and soil moisture, reservoir water quality and coastal ecosystems. I have built nine geospatial applications – among them a Google Earth Engine platform for near-real-time crop monitoring and <strong>UDAAN</strong>, a desktop drone-mapping suite comparable to Pix4D – co-authored the book <em>Drone Imaging and Analytics for Agriculture</em> (ICAR-IARI, 2026), and published 28 peer-reviewed papers. I also enjoy teaching: I have taught university students for eight years and trained faculty, scientists and working professionals across India.</p>
   </div>
 
   <div class="about-image">
@@ -75,7 +75,7 @@ Eight years of university teaching at IIIT Hyderabad, faculty training across In
 
 <div class="audience-card" markdown>
 ### :material-satellite-variant: GIS & Remote Sensing Companies
-End-to-end Earth-observation delivery: Sentinel-1/2 and Landsat processing, drone photogrammetry with my own software (DroneMapper), Google Earth Engine apps, and client-ready orthomosaics, elevation models and index maps.
+End-to-end Earth-observation delivery: Sentinel-1/2 and Landsat processing, drone photogrammetry with my own software (UDAAN), Google Earth Engine apps, and client-ready orthomosaics, elevation models and index maps.
 </div>
 
 <div class="audience-card" markdown>
@@ -95,7 +95,7 @@ Reservoir water quality and algal blooms from Sentinel-2, nutrient loading with 
 
 <div class="audience-card" markdown>
 ### :material-rocket-launch: Startups & Research Organisations
-Six applications taken from idea to working product, plus research on ICAR, DST and APN projects. I move comfortably between science, field work and code.
+Nine applications taken from idea to working product, plus research on ICAR, DST and APN projects. I move comfortably between science, field work and code.
 </div>
 
 </div>
@@ -124,7 +124,7 @@ Co-authored with colleagues at ICAR-IARI and published with an ISBN in 2026.
 
 ![](assets/images/web/fieldmapper-thumb.jpg){ loading=lazy }
 
-**DroneMapper**
+**UDAAN**
 
 My open-source desktop drone-mapping suite, comparable to Pix4D: orthomosaics, DSM/DTM and vegetation-index maps from RGB, multispectral and thermal cameras.
 
@@ -191,7 +191,7 @@ Google Earth Engine platform for near-real-time crop health monitoring at any lo
 
 ![](assets/images/web/pusaecms-desktop-thumb.jpg){ loading=lazy }
 
-**[PUSA eCMS Desktop](projects/pusaecms-desktop.md)**
+**[DRISHTI](projects/pusaecms-desktop.md)**
 
 A dynamic, multi-backend application that streams satellite imagery and generates Biophysical models (LAI, CCC, CWC).
 
@@ -251,7 +251,7 @@ An analytical tool designed to assess crop health traits from massive volumes of
 
 ![](assets/images/web/fieldmapper-thumb.jpg){ loading=lazy }
 
-**[DroneMapper](projects/dronemapper.md)**
+**[UDAAN](projects/dronemapper.md)**
 
 A robust, open-source Python photogrammetry application for drone imagery.
 

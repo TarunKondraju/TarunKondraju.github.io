@@ -1,12 +1,12 @@
-# DroneMapper: Open-Source UAV Photogrammetry & Orthomosaic Pipeline
+# UDAAN (formerly DroneMapper): Open-Source UAV Photogrammetry & Orthomosaic Pipeline
 
 ![Project overview image](../assets/images/web/fieldmapper-thumb-large.jpg)
 
 ## Overview
 
-DroneMapper is a comprehensive, Python-based photogrammetry application developed as a robust, open-source alternative to proprietary UAV data processing software like Pix4D and Agisoft Metashape. It is engineered to process raw drone imagery and generate survey-grade 3D outputs (DSM, DTM, Point Clouds) alongside highly accurate orthomosaics across RGB, multispectral, and thermal sensor datasets.
+UDAAN is a comprehensive, Python-based photogrammetry application developed as a robust, open-source alternative to proprietary UAV data processing software like Pix4D and Agisoft Metashape. It is engineered to process raw drone imagery and generate survey-grade 3D outputs (DSM, DTM, Point Clouds) alongside highly accurate orthomosaics across RGB, multispectral, and thermal sensor datasets.
 
-DroneMapper is a Windows desktop application (built with PySide6) that turns raw drone imagery into mapping products through a three-stage pipeline: it aligns overlapping photos into precise 3D camera positions (COLMAP), builds a dense 3D point cloud and mesh from that alignment (OpenMVS), and then generates georeferenced deliverables – digital surface and terrain models (DSM/DTM), orthomosaics and vegetation-index maps.
+UDAAN is a Windows desktop application (built with PySide6) that turns raw drone imagery into mapping products through a three-stage pipeline: it aligns overlapping photos into precise 3D camera positions (COLMAP), builds a dense 3D point cloud and mesh from that alignment (OpenMVS), and then generates georeferenced deliverables – digital surface and terrain models (DSM/DTM), orthomosaics and vegetation-index maps.
 
 ### Key Features
 
