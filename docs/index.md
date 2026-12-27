@@ -27,7 +27,7 @@ hide:
   <div class="impact"><strong>1 book</strong><span>on drone imaging (2026)</span></div>
   <div class="impact"><strong>28</strong><span>peer-reviewed papers</span></div>
   <div class="impact"><strong>190</strong><span>citations · h-index 7</span></div>
-  <div class="impact"><strong>7</strong><span>geospatial apps built</span></div>
+  <div class="impact"><strong>8</strong><span>geospatial apps built</span></div>
   <div class="impact"><strong>5</strong><span>sensor types: RGB, multispectral, hyperspectral, thermal, SAR</span></div>
 </div>
 <!-- IMPACT:END -->
@@ -54,7 +54,7 @@ The award recognises the lab&#x27;s work in drone remote sensing, big data analy
   <div class="about-text">
     <p>I am a geospatial scientist with a Ph.D. in Spatial Informatics from IIIT Hyderabad, currently a post-doctoral Research Associate at the Indian Agricultural Research Institute (ICAR-IARI), New Delhi. For more than twelve years I have worked across the full chain of Earth observation – flying drones, collecting field spectra, processing satellite archives, building machine-learning and physical models, and shipping the software that puts the results in people&#x27;s hands.</p>
 
-    <p>My work spans crop health, soil health and soil moisture, reservoir water quality and coastal ecosystems. I have built seven geospatial applications – among them a Google Earth Engine platform for near-real-time crop monitoring and <strong>DroneMapper</strong>, a desktop drone-mapping suite comparable to Pix4D – co-authored the book <em>Drone Imaging and Analytics for Agriculture</em> (ICAR-IARI, 2026), and published 28 peer-reviewed papers. I also enjoy teaching: I have taught university students for eight years and trained faculty, scientists and working professionals across India.</p>
+    <p>My work spans crop health, soil health and soil moisture, reservoir water quality and coastal ecosystems. I have built eight geospatial applications – among them a Google Earth Engine platform for near-real-time crop monitoring and <strong>DroneMapper</strong>, a desktop drone-mapping suite comparable to Pix4D – co-authored the book <em>Drone Imaging and Analytics for Agriculture</em> (ICAR-IARI, 2026), and published 28 peer-reviewed papers. I also enjoy teaching: I have taught university students for eight years and trained faculty, scientists and working professionals across India.</p>
   </div>
 
   <div class="about-image">
