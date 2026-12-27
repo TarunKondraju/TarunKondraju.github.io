@@ -17,18 +17,6 @@ A comprehensive website for Vedic and KP system based astrology predictions and 
 </div>
 
 <div class="project-card" markdown>
-
-**[PRABHA](prabha.md)**
-
-No-code desktop software that combines PROSAIL and machine learning to map LAI, canopy nitrogen and chlorophyll from Sentinel-2 and drone images.
-
-`Python` `PROSAIL` `Machine Learning`
-
-[View Project →](prabha.md){ .md-button }
-
-</div>
-
-<div class="project-card" markdown>
 ![](../assets/images/web/pusaecms-desktop-thumb.jpg){ loading=lazy }
 
 **[DRISHTI](pusaecms-desktop.md)**

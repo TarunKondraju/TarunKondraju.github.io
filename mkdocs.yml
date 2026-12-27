@@ -80,7 +80,6 @@ nav:
   - Projects:
     - "All Projects": projects/index.md
     - "TrikaalGuru": projects/trikaalguru.md
-    - "PRABHA": projects/prabha.md
     - "DRISHTI": projects/pusaecms-desktop.md
     - "Civ 5 AI Advisor": projects/civ5-ai-advisor.md
     - "PAUDHA": projects/paudha.md
