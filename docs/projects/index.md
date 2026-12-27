@@ -89,6 +89,20 @@ A comprehensive, Python-based photogrammetry application developed as a robust, 
 </div>
 
 <div class="project-card" markdown>
+
+![](../assets/images/web/field-crop-mapper-thumb.jpg){ loading=lazy }
+
+**[Field Crop Mapper](field-crop-mapper.md)**
+
+An open-source Python tool to mark crops on drone RGB orthomosaics, train a model from the marks and estimate crop area.
+
+`Python` `Flask` `YOLO26` `GDAL`
+
+[View Project →](field-crop-mapper.md){ .md-button }
+
+</div>
+
+<div class="project-card" markdown>
 ![](../assets/images/web/geolabel-thumb.jpg){ loading=lazy }
 
 **[GeoLabel Studio](geolabel-studio.md)**
