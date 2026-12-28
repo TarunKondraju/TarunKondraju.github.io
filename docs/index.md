@@ -287,6 +287,20 @@ A single-file browser tool for labelling before and after satellite images, with
 
 <div class="project-card" markdown>
 
+![](assets/images/web/flowchart-editor-thumb.jpg){ loading=lazy }
+
+**[Flowchart Editor](projects/flowchart-editor.md)**
+
+A single-file browser tool for drawing research workflow charts, with pictures inside the boxes, grouping, alignment guides and an automatic legend.
+
+`JavaScript` `SVG` `Research Figures`
+
+[View Project →](projects/flowchart-editor.md){ .md-button }
+
+</div>
+
+<div class="project-card" markdown>
+
 ![](assets/images/web/edgeprocessing-thumb.jpg){ loading=lazy }
 
 **[EdgeProcessing](projects/edgeprocessing.md)**

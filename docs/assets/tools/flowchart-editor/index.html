@@ -1,0 +1,495 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Flow chart editor</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:13px/1.35 "Segoe UI",Arial,sans-serif;color:#222;display:flex;flex-direction:column;height:100vh;overflow:hidden;background:#f3f3f1}
+#bar{background:#fff;border-bottom:1px solid #ccc}#top{display:flex;gap:6px;align-items:center;padding:6px 8px}#tabs{display:flex;gap:2px}#tabs button{border-radius:6px 6px 0 0;border-bottom:none;padding:5px 14px;font-weight:600;color:#555}#tabs button.on{background:#e3efe4;color:#1B5E20;border-color:#1B5E20}
+.tp{display:flex;gap:10px;padding:8px;background:#e9f2ea;border-top:1px solid #cfe0d1;align-items:stretch;flex-wrap:wrap}.grp{border:1px solid #c5d6c7;border-radius:8px;padding:4px 10px 7px;background:#fff;display:flex;flex-direction:column;gap:5px}.grp>b{font-size:10.5px;color:#5b6b5d;text-transform:uppercase;letter-spacing:.04em}.grp>div{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.tp .note{align-self:center;font-size:12px;color:#5b6b5d}
+#bar button,#bar select,.btn{font:inherit;padding:4px 9px;border:1px solid #bbb;background:#fafafa;border-radius:5px;cursor:pointer}
+#bar button:hover,.btn:hover{background:#e9f1ea}#bar .sep{width:1px;height:22px;background:#ccc;margin:0 4px}
+#insp details{border:1px solid #dfe5df;border-radius:7px;margin:0 0 8px;background:#fbfdfb}#insp summary{cursor:pointer;padding:6px 9px;font-weight:600;font-size:12px;color:#1B5E20;background:#eef5ee;border-radius:7px;list-style:revert}#insp details>div,#insp details>label,#insp details>textarea,#insp details>input,#insp details>select,#insp details>button{margin-left:9px;margin-right:9px}#insp details>*:last-child{margin-bottom:8px}
+#main{flex:1;display:flex;min-height:0}
+#lib{flex:1;min-height:0;overflow:auto;background:#fff;border-right:1px solid #ccc;padding:6px}
+#lib h4,#insp h4{margin:4px 0 6px;font-size:12px;text-transform:uppercase;color:#666;letter-spacing:.04em}
+#lib img{width:100%;border:1px solid #ddd;border-radius:4px;margin-bottom:2px;cursor:pointer;display:block}#lib div{margin-bottom:8px;font-size:11px;color:#555}
+#lib img:hover{border-color:#1B5E20}
+#lib .lbtns{display:flex;gap:6px;margin-bottom:6px}#lib .lbtns .btn{flex:1;text-align:center;padding:5px 4px;font-size:12px;background:#e3efe4;border-color:#1B5E20;color:#1B5E20;font-weight:600}#lib .lbtns button.btn{flex:1;font:inherit;cursor:pointer;border-radius:5px;padding:5px 4px;font-size:12px}#libQ{width:100%;padding:4px 6px;border:1px solid #bbb;border-radius:5px;margin-bottom:8px;font:inherit}
+#lib .li{position:relative}#lib .li .x{position:absolute;top:3px;right:3px;width:18px;height:18px;line-height:15px;text-align:center;border-radius:9px;background:rgba(255,255,255,.9);border:1px solid #bbb;cursor:pointer;font-size:13px;color:#a33;margin:0;display:none}#lib .li:hover .x{display:block}#lib .li span{display:block;word-break:break-all}
+html,body{overflow:hidden}.pw{flex:none;display:flex;flex-direction:column;min-height:0;background:#fff}#pwL{width:var(--libw,200px)}#pwR{width:var(--inspw,260px)}.sb{flex:none;display:flex;gap:4px;padding:4px 6px;background:#eef3ee;border-bottom:1px solid #cfd9d0;align-items:center}.sb button{font:inherit;flex:1;padding:3px 0;border:1px solid #b5c4b7;background:#fff;border-radius:5px;cursor:pointer;color:#1B5E20;font-weight:700}.sb button:hover{background:#dcebdd}.sb span{font-size:11px;color:#667;padding:0 4px}#lib,#insp{scrollbar-width:auto}#lib::-webkit-scrollbar,#insp::-webkit-scrollbar{width:14px}#lib::-webkit-scrollbar-thumb,#insp::-webkit-scrollbar-thumb{background:#9bb59e;border-radius:7px;border:3px solid #fff}#lib::-webkit-scrollbar-track,#insp::-webkit-scrollbar-track{background:#eef3ee}.spl{flex:none;width:7px;cursor:col-resize;background:#d9e3da;position:relative;touch-action:none}.spl::after{content:'';position:absolute;left:2px;top:50%;width:3px;height:36px;margin-top:-18px;border-radius:2px;background:#8aa38d}.spl:hover,.spl.drag{background:#9cc3ff}.spl:hover::after,.spl.drag::after{background:#2a7fff}body.dragging{user-select:none;cursor:col-resize}.hid{display:none!important}
+#zoomc{position:absolute;right:10px;bottom:10px;display:flex;gap:4px;align-items:center;background:rgba(255,255,255,.95);border:1px solid #ccc;border-radius:8px;padding:4px 6px}#zoomc button{font:inherit;width:30px;padding:2px 0;border:1px solid #bbb;background:#fafafa;border-radius:5px;cursor:pointer}#zoomc button.w{width:auto;padding:2px 8px}#zoomc span{min-width:44px;text-align:center;font-size:12px;color:#444}
+#toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#1B5E20;color:#fff;padding:8px 16px;border-radius:8px;font-size:13px;z-index:50;display:none;box-shadow:0 2px 8px rgba(0,0,0,.3)}#toast.err{background:#b3261e}#modes{display:inline-flex;gap:2px}#modes button{padding:4px 9px}#modes button.on{background:#e3efe4;border-color:#1B5E20;color:#1B5E20;font-weight:600}#msel{margin-left:8px;font-weight:600;color:#1B5E20}
+#empty{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);text-align:center;color:#7a8a7c;pointer-events:none;font-size:15px;line-height:1.6}#empty b{display:block;font-size:20px;color:#1B5E20;margin-bottom:6px}
+#cv{flex:1;position:relative;min-width:0}svg#svg{width:100%;height:100%;display:block;background:#fff;touch-action:none}
+#insp{flex:1;min-height:0;overflow:auto;background:#fff;border-left:1px solid #ccc;padding:8px}
+#insp label{display:block;margin:6px 0 2px;font-size:11px;color:#555}#insp input[type=text],#insp textarea,#insp select{width:100%;font:inherit;padding:3px 5px;border:1px solid #bbb;border-radius:4px}
+#insp input[type=color]{width:44px;height:24px;padding:0;border:1px solid #bbb}#insp .row{display:flex;gap:8px;align-items:center}#insp button{font:inherit;padding:4px 8px;margin:6px 4px 0 0;border:1px solid #bbb;border-radius:5px;background:#fafafa;cursor:pointer}
+svg#svg,svg#svg *{user-select:none;-webkit-user-select:none}#svg image{pointer-events:none;-webkit-user-drag:none}
+#hint{position:absolute;left:8px;bottom:6px;background:rgba(255,255,255,.92);border:1px solid #ddd;border-radius:6px;padding:4px 8px;font-size:11.5px;color:#555;max-width:70%}
+.on{background:#d8ecd9!important;border-color:#1B5E20!important}
+.cm{position:fixed;z-index:9999;background:#fff;border:1px solid #c9ced6;border-radius:6px;box-shadow:0 6px 22px rgba(0,0,0,.22);padding:4px 0;font:13px Arial,sans-serif;min-width:190px}.cm .ci{padding:5px 16px;white-space:nowrap;cursor:pointer;position:relative}.cm .ci:hover{background:#e8f0fe}.cm .ci.dis{color:#999;cursor:default}.cm .ci.dis:hover{background:none}.cm .cs{height:1px;background:#e2e5e8;margin:4px 0}.cm .sub{display:none;position:absolute;left:100%;top:-5px;background:#fff;border:1px solid #c9ced6;border-radius:6px;box-shadow:0 6px 22px rgba(0,0,0,.22);padding:4px 0;min-width:170px}.cm .ci:hover>.sub{display:block}.cm.flip .sub{left:auto;right:100%}</style></head><body>
+<div id="bar">
+<div id="top"><button id="bUndo" title="Ctrl+Z">↶ Undo</button><button id="bRedo" title="Ctrl+Y">↷ Redo</button><span class="sep"></span><span id="modes"><button data-m="pan" class="on" title="Drag on empty canvas to move the view">✥ Pan</button><button data-m="box" title="Drag a rectangle on empty canvas to select every box it touches (Shift adds to the selection)">⬚ Box select</button><button data-m="lasso" title="Draw a free-hand loop; boxes whose centre is inside are selected (Shift adds)">✎ Free-hand select</button></span><button id="bDel" title="Delete the selected box(es) or arrow, together with the arrows joined to them (Delete key)" style="color:#b3261e;font-weight:600">🗑 Delete selected</button><span class="sep"></span>
+<div id="tabs"><button data-t="p_add">Add</button><button data-t="p_arr" class="on">Arrange</button><button data-t="p_size">Same size</button><button data-t="p_view">View</button><button data-t="p_file">File</button></div></div>
+<div id="panels">
+<div class="tp" id="p_add" style="display:none"><div class="grp"><b>Add to the chart</b><div><button id="bText">+ Text box</button><button id="bGroup">+ Group frame</button><button id="bLegend" title="Builds a legend from the colours of the frames, boxes and arrows in the chart. Click again to refresh it after you change the chart.">+ Legend (from the chart)</button><button data-shape="ellipse" class="bShape">+ Circle / ellipse</button><button data-shape="diamond" class="bShape">+ Diamond</button><button data-shape="hexagon" class="bShape">+ Hexagon</button><button data-shape="parallelogram" class="bShape">+ Parallelogram</button><button data-shape="triangle" class="bShape">+ Triangle</button><button data-shape="pentagon" class="bShape">+ Pentagon</button><button data-shape="octagon" class="bShape">+ Octagon</button><button data-shape="custom" class="bShape">+ Custom polygon</button><button data-shape="rect" data-clear="1" class="bShape">+ Transparent box</button><label class="btn">+ Your image<input id="fImg" type="file" accept="image/*" hidden></label></div></div><div class="note">Pictures in the left library are added by clicking them. “Your image” adds a file to the library and the chart.</div></div>
+<div class="tp" id="p_arr"><div class="grp"><b>Arrows (select a box or an arrow first)</b><div><button id="eAll">All arrows</button><button id="eOut" title="Select every arrow that leaves the selected box(es)">Leaving the box</button><button id="eIn" title="Select every arrow that enters the selected box(es)">Entering the box</button><button id="eBoth">Both</button></div><div><select id="eSameK"><option value="all">same colour, line and routing</option><option value="color">same colour</option><option value="dash">same solid / dashed</option><option value="route">same routing</option><option value="w">same thickness</option></select><button id="eSame">Select same type</button></div></div><div class="grp"><b>Group (select 2 or more boxes)</b><div><button id="bGrpSel" title="Join the selected boxes so they move, select and delete together (Ctrl+G). With the whole group selected, purple dots appear: drag one to another box to draw an arrow from the group; hold Shift when dropping on a grouped box to point the arrow at the whole group.">▣ Group</button><button id="bUngrpSel" title="Split the selected group back into separate boxes (Ctrl+Shift+G)">▢ Ungroup</button></div></div><div class="grp"><b>Align (select 2 or more boxes)</b><div><button id="aL">⇤ Left</button><button id="aCH" title="Centre on a common vertical line">↔ Centre</button><button id="aR">Right ⇥</button><span class="sep"></span><button id="aT">⤒ Top</button><button id="aCV" title="Centre on a common horizontal line">↕ Centre</button><button id="aB">Bottom ⤓</button></div></div>
+<div class="grp"><b>Even spacing</b><div><button id="dH" title="Equal gaps between 3 or more boxes; the outer two stay put">Even gaps ↔</button><button id="dV" title="Equal gaps between 3 or more boxes; the top and bottom ones stay put">Even gaps ↕</button></div></div>
+<div class="grp"><b>Exact gap</b><div><label>Gap <input type="number" id="gap" value="30" min="0" style="width:56px"> px</label><button id="rowG" title="One row, left to right, exactly this gap">Row</button><button id="colG" title="One column, top to bottom, exactly this gap">Column</button><label>Cols <input type="number" id="gcols" value="3" min="1" style="width:46px"></label><button id="gridG" title="Grid in reading order, exactly this gap">Grid</button></div></div></div>
+<div class="tp" id="p_size" style="display:none"><div class="grp"><b>Match to the first box you selected</b><div><button id="mW">Same width</button><button id="mH">Same height</button><button id="mS">Same width and height</button></div></div><div class="note">Shift-click boxes to select several (or press Ctrl+A / <button id="bAll">Select all</button>). The first one you click gets an orange <b>REF</b> tag and is the reference.<span id="msel"></span></div></div>
+<div class="tp" id="p_view" style="display:none"><div class="grp"><b>Canvas</b><div><label><input type="checkbox" id="snap" checked> Snap to 10 px grid</label><label><input type="checkbox" id="guides" checked> Alignment guides (centre and edges of other boxes)</label><label><input type="checkbox" id="chk" checked> Gridlines (hollow squares, like Word)</label><label><input type="checkbox" id="showRef" checked> Show “in paper” tags</label><button id="bFit">Fit whole chart</button></div></div></div>
+<div class="tp" id="p_file" style="display:none"><div class="grp"><b>Layout file</b><div><button id="bSave">Save layout (.json)</button><label class="btn">Load layout<input id="fLoad" type="file" accept=".json" hidden></label></div></div><div class="grp"><b>Export picture</b><div><button id="bSvg">SVG (editable)</button><button id="bPng">PNG (3× resolution)</button></div></div><div class="grp"><b>Start over</b><div><button id="bNew">New blank chart</button><button id="bExample">Load a small example</button></div></div><div class="grp"><b>Image library</b><div><button id="bClearLib">Empty the library</button></div></div></div>
+</div></div>
+<div id="toast"></div>
+<div id="main"><div class="pw" id="pwL"><div class="sb"><button data-p="lib" data-a="top" title="Scroll to top">⤒</button><button data-p="lib" data-a="up" title="Scroll up">▲</button><button data-p="lib" data-a="down" title="Scroll down">▼</button><button data-p="lib" data-a="bot" title="Scroll to bottom">⤓</button></div><div id="lib"><h4>Image library <span id="libN"></span></h4><div class="lbtns"><label class="btn" title="Pick a folder: every image inside is added to the library">Load folder<input id="fFolder" type="file" webkitdirectory multiple hidden></label><label class="btn" title="Pick one or more image files">Add files<input id="fFiles" type="file" accept="image/*" multiple hidden></label></div><div class="lbtns"><button class="btn" id="bWatch" title="Choose a folder once. Any image you add to it later is loaded into the library automatically (Chrome, Edge, Brave, Opera).">Watch folder (auto-load)</button></div><div id="watchSt" style="font-size:11px;color:#556;margin-bottom:6px"></div><input type="text" id="libQ" placeholder="Search images…"><div id="libItems"></div><div style="font-size:11px;color:#778;margin-top:8px">Click a picture to put it on the chart. You can also drag image files straight onto the canvas. The library is remembered in this browser.</div></div></div>
+<div class="spl" id="splL" title="Drag to resize the picture panel. Double-click to hide or show it."></div>
+<div id="cv"><svg id="svg"></svg><div id="zoomc"><button id="zOut" title="Zoom out">−</button><span id="zl">100%</span><button id="zIn" title="Zoom in">+</button><button class="w" id="z100">100%</button><button class="w" id="zFit">Fit</button></div><div id="empty"><b>Blank chart</b>Click <i>Load folder</i> on the left to load your images,<br>then click a picture to place it, or drag image files here.<br>Use the tabs above for text boxes, frames, align and size tools.</div><div id="hint">Drag boxes and frames · drag a blue dot to another box to connect · click a line to edit it · wheel = scroll · Ctrl+wheel or the +/− buttons = zoom · drag empty space = pan · Shift-click = multi-select · Del = delete · Ctrl+Z = undo</div></div>
+<div class="spl" id="splR" title="Drag to resize the options panel. Double-click to hide or show it."></div>
+<div class="pw" id="pwR"><div class="sb"><button data-p="insp" data-a="top" title="Scroll to top">⤒</button><button data-p="insp" data-a="up" title="Scroll up">▲</button><button data-p="insp" data-a="down" title="Scroll down">▼</button><button data-p="insp" data-a="bot" title="Scroll to bottom">⤓</button></div><div id="insp"></div></div></div>
+<script>
+const IMG={};
+const EXKEYS=Object.keys(IMG);
+const GD='#1B5E20',BL='#2F4F8F',BR='#8A5A2B',GRY='#555';
+const FONT='"Times New Roman",Times,serif';
+let selMode='pan';let S,hist=[],fut=[],sel=new Set(),selE=null,connectDrag=null,drag=null,snapOn=true;
+function startState(){
+ const N=[],E=[];let id=0;
+ const box=(i,x,y,w,t,c,f)=>N.push({id:i,type:'text',x,y,w,h:56,title:t,color:c,fill:f,fs:13});
+ const e=(a,b,o={})=>E.push(Object.assign({id:'e'+(id++),from:a,to:b,fs:'auto',ts:'auto',route:'elbow',color:GRY,w:1.8,dash:false,label:'',arrow:true,bend:0},o));
+ N.push({id:'g1',type:'group',x:0,y:0,w:900,h:300,title:'Analysis',color:BL,fill:'#EDF0F8'});
+ box('a',30,60,170,'Collect data',GD,'#F1F6EF');box('b',250,60,170,'Clean and prepare',GD,'#F1F6EF');
+ box('c',470,60,170,'Train models',BL,'#F1F6EF');box('d',690,60,170,'Check accuracy',BL,'#F1F6EF');
+ box('f',250,190,170,'Optional: extra features',BR,'#F6F0E8');box('r',690,190,170,'Report the results',GRY,'#fff');
+ e('a','b',{color:GD});e('b','c',{color:GD});e('c','d',{color:BL});e('d','r',{color:GRY});e('b','f',{color:BR,dash:true});e('f','c',{color:BR,dash:true,route:'curve'});
+ return {nodes:N,edges:E,view:{x:40,y:40,k:.9},seq:id};
+}
+function saveState(){try{const c=Object.assign({},S);delete c.userImg;localStorage.setItem('flowEditorV6',JSON.stringify(c))}catch(e){}}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function load(){try{for(const k of ['flowEditorV6','flowEditorV5','flowEditorV4','flowEditorV3']){const t=localStorage.getItem(k);if(t){const s=JSON.parse(t);if(s&&s.nodes)return s}}}catch(e){}return {nodes:[],edges:[],view:{x:60,y:60,k:1},seq:0}}
+S=load();
+const svg=document.getElementById('svg'),insp=document.getElementById('insp');
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function wrap(t,w,fs,bold){const maxc=Math.max(4,Math.floor(w/(fs*(bold?.5:.46))));const out=[];String(t||'').split('\n').forEach(par=>{let line='';par.split(/\s+/).forEach(wd=>{if(!wd&&!line)return;if((line+' '+wd).trim().length>maxc&&line){out.push(line);line=wd}else line=(line+' '+wd).trim()});out.push(line)});return out}
+const FF={tnr:'"Times New Roman",Times,serif',arial:'Arial,Helvetica,sans-serif',calibri:'Calibri,Arial,sans-serif',georgia:'Georgia,serif',mono:'Consolas,"Courier New",monospace'};
+function st(n,k){const b=n.fs||12,g=n.type==='group',tx=n.type==='text';
+ const D={t:{fs:g?19:b,color:g?n.color:'#111',b:g?true:(tx?!!n.bold:true),i:false,font:'tnr',al:(g||tx)?'start':'middle'},r:{fs:b-1,color:n.color,b:true,i:false,font:'tnr',al:'middle'},f:{fs:10.5,color:'#777',b:false,i:true,font:'tnr',al:'middle'}};
+ return Object.assign({},D[k],(n.st&&n.st[k])||{})}
+function box(n){
+ if(n.type==='group')return {x:n.x,y:n.y,w:n.w,h:n.h,tl:[],rl:[],ih:0};
+ const ts=st(n,'t');
+ if(n.type==='text'){const l=wrap(n.title,n.w-16,ts.fs,ts.b);return {x:n.x,y:n.y,w:n.w,h:Math.max(n.h||0,l.length*(ts.fs+3)+16),tl:l,rl:[],ih:0}}
+ const rs=st(n,'r'),fr=st(n,'f'),im=IMG[n.img]||{r:.9},ih=n.ih||(n.w-6)*im.r,showRef=n.ref&&document.getElementById('showRef').checked;
+ const tl=wrap(n.title,n.w-10,ts.fs,ts.b),rl=n.res?wrap(n.res,n.w-10,rs.fs,rs.b):[];
+ return {x:n.x,y:n.y,w:n.w,h:3+ih+8+tl.length*(ts.fs+2)+(rl.length?rl.length*(rs.fs+1)+2:0)+8+(showRef?fr.fs+6:0),tl,rl,ih};
+}
+const SHP={diamond:[[.5,0],[1,.5],[.5,1],[0,.5]],hexagon:[[.25,0],[.75,0],[1,.5],[.75,1],[.25,1],[0,.5]],parallelogram:[[.2,0],[1,0],[.8,1],[0,1]],triangle:[[.5,0],[1,1],[0,1]],pentagon:[[.5,0],[1,.38],[.81,1],[.19,1],[0,.38]],octagon:[[.3,0],[.7,0],[1,.3],[1,.7],[.7,1],[.3,1],[0,.7],[0,.3]]};
+function ptsOf(n){return n.shape==='custom'?(n.pts||(n.pts=SHP.hexagon.map(q=>q.slice()))):SHP[n.shape]}
+function outline(n,b,rx,bw,fl){const f=n.nofill?'none':fl,sc=n.noline?'none':n.color,at=`fill="${f}" stroke="${sc}" stroke-width="${bw}" ${n.dash?'stroke-dasharray="7 5"':''} pointer-events="all"`,sh=n.shape||'rect';
+ if(sh==='ellipse')return `<ellipse cx="${b.x+b.w/2}" cy="${b.y+b.h/2}" rx="${b.w/2}" ry="${b.h/2}" ${at}/>`;
+ const P=sh!=='rect'&&ptsOf(n);
+ if(P)return `<polygon points="${P.map(q=>(b.x+q[0]*b.w)+','+(b.y+q[1]*b.h)).join(' ')}" stroke-linejoin="round" ${at}/>`;
+ return `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="${rx}" ${at}/>`}
+function side(b,s,n){const r=s==='top'?{x:b.x+b.w/2,y:b.y,nx:0,ny:-1}:s==='bottom'?{x:b.x+b.w/2,y:b.y+b.h,nx:0,ny:1}:s==='left'?{x:b.x,y:b.y+b.h/2,nx:-1,ny:0}:{x:b.x+b.w,y:b.y+b.h/2,nx:1,ny:0};
+ if(n&&n.shape&&n.shape!=='rect'&&n.shape!=='ellipse'){const P=ptsOf(n);if(P){const c={x:b.x+b.w/2,y:b.y+b.h/2},dx=r.x-c.x,dy=r.y-c.y;let best=-1;const V=P.map(q=>({x:b.x+q[0]*b.w,y:b.y+q[1]*b.h}));for(let i=0;i<V.length;i++){const u=V[i],v=V[(i+1)%V.length],ex=v.x-u.x,ey=v.y-u.y,den=dx*ey-dy*ex;if(Math.abs(den)<1e-9)continue;const t=((u.x-c.x)*ey-(u.y-c.y)*ex)/den,w=((u.x-c.x)*dy-(u.y-c.y)*dx)/den;if(t>0&&w>=-1e-6&&w<=1+1e-6&&t>best)best=t}if(best>0){r.x=c.x+dx*best;r.y=c.y+dy*best}}}
+ return r}
+function autoSides(a,b){const dx=(b.x+b.w/2)-(a.x+a.w/2),dy=(b.y+b.h/2)-(a.y+a.h/2);
+ if(Math.abs(dx)/((a.w+b.w)/2)>Math.abs(dy)/((a.h+b.h)/2))return dx>0?['right','left']:['left','right'];return dy>0?['bottom','top']:['top','bottom']}
+function gbox(g){const m=S.nodes.filter(q=>q.gid===g);if(!m.length)return null;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;m.forEach(q=>{const b=box(q);x0=Math.min(x0,b.x);y0=Math.min(y0,b.y);x1=Math.max(x1,b.x+b.w);y1=Math.max(y1,b.y+b.h)});return {x:x0-6,y:y0-6,w:x1-x0+12,h:y1-y0+12}}
+function endRef(id){if(String(id).startsWith('G:')){const b=gbox(id.slice(2));return b?{n:null,b}:null}const n=S.nodes.find(q=>q.id===id);return n?{n,b:box(n)}:null}
+function edgeGeom(ed){
+ const A=endRef(ed.from),B=endRef(ed.to);if(!A||!B)return null;
+ const a=A.b,b=B.b,au=autoSides(a,b);const p=side(a,ed.fs==='auto'?au[0]:ed.fs,A.n),q=side(b,ed.ts==='auto'?au[1]:ed.ts,B.n);
+ let d,mid;
+ if(ed.route==='straight'){d=`M${p.x},${p.y}L${q.x},${q.y}`;mid={x:(p.x+q.x)/2,y:(p.y+q.y)/2}}
+ else if(ed.route==='curve'){const L=Math.hypot(q.x-p.x,q.y-p.y),k=Math.max(40,L*.4)+ (ed.bend||0);const c1={x:p.x+p.nx*k,y:p.y+p.ny*k},c2={x:q.x+q.nx*k,y:q.y+q.ny*k};
+  d=`M${p.x},${p.y}C${c1.x},${c1.y} ${c2.x},${c2.y} ${q.x},${q.y}`;mid={x:(p.x+3*c1.x+3*c2.x+q.x)/8,y:(p.y+3*c1.y+3*c2.y+q.y)/8}}
+ else{const bend=ed.bend||0;let pts;const ph=p.nx!==0,qh=q.nx!==0;
+  if(ph&&qh){const mx=(p.x+q.x)/2+bend;pts=[[p.x,p.y],[mx,p.y],[mx,q.y],[q.x,q.y]]}
+  else if(!ph&&!qh){const my=(p.y+q.y)/2+bend;pts=[[p.x,p.y],[p.x,my],[q.x,my],[q.x,q.y]]}
+  else if(ph&&!qh)pts=[[p.x,p.y],[q.x,p.y],[q.x,q.y]];else pts=[[p.x,p.y],[p.x,q.y],[q.x,q.y]];
+  d='M'+pts.map(t=>t.join(',')).join('L');const m=pts[Math.floor(pts.length/2)],m0=pts[Math.floor(pts.length/2)-1];mid={x:(m[0]+m0[0])/2,y:(m[1]+m0[1])/2};if(pts.length===3)mid={x:pts[1][0],y:pts[1][1]}}
+ return {d,mid,p,q};
+}
+function ax(al,b,pad){return al==='start'?b.x+pad:al==='end'?b.x+b.w-pad:b.x+b.w/2}
+function ta(al){return al==='start'?'start':al==='end'?'end':'middle'}
+function sty(s){return `font-family='${FF[s.font]||FF.tnr}' font-size="${s.fs}" font-weight="${s.b?'bold':'normal'}" font-style="${s.i?'italic':'normal'}" fill="${s.color}"`}
+const HND=[['nw',0,0,'nwse'],['n',.5,0,'ns'],['ne',1,0,'nesw'],['e',1,.5,'ew'],['se',1,1,'nwse'],['s',.5,1,'ns'],['sw',0,1,'nesw'],['w',0,.5,'ew']];
+function handles(n,b){const k=S.view.k,v=6/k,hit=11/k,sw=9/k;let h='';
+ const strips=[['n',b.x,b.y-sw/2,b.w,sw,'ns'],['s',b.x,b.y+b.h-sw/2,b.w,sw,'ns'],['w',b.x-sw/2,b.y,sw,b.h,'ew'],['e',b.x+b.w-sw/2,b.y,sw,b.h,'ew']];
+ strips.forEach(([hd,x,y,w,hh,c])=>{h+=`<rect data-role="handle" data-h="${hd}" data-id="${n.id}" x="${x}" y="${y}" width="${w}" height="${hh}" fill="rgba(42,127,255,.001)" style="cursor:${c}-resize"/>`});
+ HND.forEach(([hd,fx,fy,c])=>{const cx=b.x+b.w*fx,cy=b.y+b.h*fy;
+  h+=`<rect data-role="handle" data-h="${hd}" data-id="${n.id}" x="${cx-hit}" y="${cy-hit}" width="${2*hit}" height="${2*hit}" fill="rgba(42,127,255,.001)" style="cursor:${c}-resize"/><rect x="${cx-v}" y="${cy-v}" width="${2*v}" height="${2*v}" rx="${2/k}" fill="#2a7fff" stroke="#fff" stroke-width="${1.5/k}" pointer-events="none"/>`});
+ return h}
+let poly=null;
+function startPoly(){poly={pts:[],cur:null};svg.style.cursor='crosshair';toast('Click to place each corner. Double-click, press Enter, or click the first point to finish. Esc cancels.');render()}
+function endPoly(ok){const P=poly;poly=null;svg.style.cursor='';if(ok&&P&&P.pts.length>=3){const xs=P.pts.map(q=>q.x),ys=P.pts.map(q=>q.y),x0=Math.min(...xs),y0=Math.min(...ys),w=Math.max(40,Math.max(...xs)-x0),h=Math.max(30,Math.max(...ys)-y0);
+ const n={id:'n_'+Date.now(),type:'text',x:x0,y:y0,w:w,h:h,title:'Polygon',color:GRY,fill:'#fff',fs:12,shape:'custom',pts:P.pts.map(q=>[(q.x-x0)/w,(q.y-y0)/h]),st:{t:{al:'middle'}}};S.nodes.push(n);sel.clear();sel.add(n.id);push();refresh()}else render()}
+function polyClick(ev){const p=w2(ev),k=S.view.k,q={x:snap(p.x),y:snap(p.y)},P=poly.pts;
+ if(P.length>=3&&Math.hypot(q.x-P[0].x,q.y-P[0].y)<12/k){endPoly(true);return}
+ const l=P[P.length-1];if(l&&Math.hypot(q.x-l.x,q.y-l.y)<5/k){if(P.length>=3)endPoly(true);return}
+ P.push(q);render()}
+document.addEventListener('keydown',ev=>{if(!poly)return;if(ev.key==='Enter'){ev.preventDefault();endPoly(poly.pts.length>=3)}else if(ev.key==='Escape'){ev.preventDefault();endPoly(false)}},true);
+function render(){
+ const cols=new Set(S.edges.map(e=>e.color));let defs='';cols.forEach(c=>{defs+=`<marker id="m${c.slice(1)}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="${c}"/></marker>`});
+ defs+=`<marker id="mtmp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2a7fff"/></marker>`;
+ let h=`<defs>${defs}</defs>${document.getElementById('chk').checked?`<defs><pattern id="chkp" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="translate(${S.view.x} ${S.view.y}) scale(${S.view.k})"><path d="M0 0H20M0 0V20" fill="none" stroke="#e2e5e8" stroke-width="1.5"/></pattern></defs><rect width="100%" height="100%" fill="url(#chkp)" pointer-events="none" style="pointer-events:none;user-select:none" id="gridbg"/>`:''}<g id="world" transform="translate(${S.view.x},${S.view.y}) scale(${S.view.k})">`;
+ function dG(n){const b=box(n),on=sel.has(n.id),s=st(n,'t');
+  h+=`<g data-id="${n.id}" data-role="node">${outline(n,b,n.rx==null?14:n.rx,n.bw||2,n.fill)}<text x="${ax(s.al,b,14)}" y="${b.y+8+s.fs}" text-anchor="${ta(s.al)}" ${sty(s)}>${esc(n.title)}</text>${on?`<rect x="${b.x-4}" y="${b.y-4}" width="${b.w+8}" height="${b.h+8}" rx="16" fill="none" stroke="#2a7fff" stroke-width="2" stroke-dasharray="6 4"/>`:''}</g>`;}
+ S.nodes.filter(n=>n.type!=='group'&&n.under).forEach(dN);S.nodes.filter(n=>n.type==='group'&&!n.over).forEach(dG);
+ S.edges.forEach(ed=>{const g=edgeGeom(ed);if(!g)return;const on=selEs.has(ed.id)||selE===ed.id;
+  h+=`<g data-id="${ed.id}" data-role="edge"><path d="${g.d}" fill="none" stroke="transparent" stroke-width="16" style="cursor:pointer"/><path d="${g.d}" fill="none" stroke="${on?'#2a7fff':ed.color}" stroke-width="${on?ed.w+1.5:ed.w}" ${ed.dash?'stroke-dasharray="7 5"':''} ${ed.arrow?`marker-end="url(#m${ed.color.slice(1)})"`:''}/>`;
+  if(ed.label)h+=`<text x="${g.mid.x}" y="${g.mid.y-4}" text-anchor="middle" font-family='${FF.tnr}' font-size="${ed.lfs||12}" font-style="italic" fill="${ed.lc||'#333'}" stroke="#fff" stroke-width="4" paint-order="stroke">${esc(ed.label)}</text>`;
+  h+=`</g>`});
+ function dN(n){const b=box(n),on=sel.has(n.id),ts=st(n,'t');
+  h+=`<g data-id="${n.id}" data-role="node" style="cursor:move">${outline(n,b,n.rx==null?9:n.rx,n.bw||1.6,n.fill||'#fff')}`;
+  if(n.type==='img'){const im=IMG[n.img],rs=st(n,'r'),fr=st(n,'f');if(im)h+=`<image href="${im.src}" x="${b.x+3}" y="${b.y+3}" width="${b.w-6}" height="${b.ih}" preserveAspectRatio="none"/>`;
+   let y=b.y+3+b.ih+8+ts.fs;b.tl.forEach(l=>{h+=`<text x="${ax(ts.al,b,5)}" y="${y}" text-anchor="${ta(ts.al)}" ${sty(ts)}>${esc(l)}</text>`;y+=ts.fs+2});
+   y+=1;b.rl.forEach(l=>{h+=`<text x="${ax(rs.al,b,5)}" y="${y}" text-anchor="${ta(rs.al)}" ${sty(rs)}>${esc(l)}</text>`;y+=rs.fs+1});
+   if(n.ref&&document.getElementById('showRef').checked)h+=`<text x="${ax(fr.al,b,5)}" y="${b.y+b.h-5}" text-anchor="${ta(fr.al)}" ${sty(fr)}>in paper: ${esc(n.ref)}</text>`}
+  else{let y=b.y+8+ts.fs;b.tl.forEach(l=>{h+=`<text x="${ax(ts.al,b,8)}" y="${y}" text-anchor="${ta(ts.al)}" ${sty(ts)}>${esc(l)}</text>`;y+=ts.fs+3})}
+  h+=`</g>`;}
+ S.nodes.filter(n=>n.type!=='group'&&!n.under).forEach(dN);S.nodes.filter(n=>n.type==='group'&&n.over).forEach(dG);
+ if(drag&&drag.mode==='move'&&drag.guides){const k=S.view.k;drag.guides.forEach(g=>{h+=g.v?`<line x1="${g.p}" y1="${g.a}" x2="${g.p}" y2="${g.b}" stroke="#E040FB" stroke-width="${1.2/k}" stroke-dasharray="${5/k} ${3/k}" pointer-events="none"/>`:`<line x1="${g.a}" y1="${g.p}" x2="${g.b}" y2="${g.p}" stroke="#E040FB" stroke-width="${1.2/k}" stroke-dasharray="${5/k} ${3/k}" pointer-events="none"/>`})}
+ {const gm={};S.nodes.forEach(n=>{if(n.gid&&sel.has(n.id)){const b=box(n),g=gm[n.gid]||(gm[n.gid]={x0:1e9,y0:1e9,x1:-1e9,y1:-1e9,c:0});g.x0=Math.min(g.x0,b.x);g.y0=Math.min(g.y0,b.y);g.x1=Math.max(g.x1,b.x+b.w);g.y1=Math.max(g.y1,b.y+b.h);g.c++}});Object.values(gm).forEach(g=>{if(g.c>1)h+=`<rect x="${g.x0-6}" y="${g.y0-6}" width="${g.x1-g.x0+12}" height="${g.y1-g.y0+12}" fill="none" stroke="#7B1FA2" stroke-width="${1.4/S.view.k}" stroke-dasharray="${6/S.view.k} ${4/S.view.k}" pointer-events="none"/>`})}
+ {const gs=new Set(S.nodes.filter(n=>n.gid&&sel.has(n.id)).map(n=>n.gid));if(gs.size===1){const g=[...gs][0],mem=S.nodes.filter(n=>n.gid===g);if(mem.length===sel.size&&mem.every(n=>sel.has(n.id))){const gb=gbox(g);['top','right','bottom','left'].forEach(sd=>{const p=side(gb,sd),o=sd==='top'?[0,-16]:sd==='bottom'?[0,16]:sd==='left'?[-16,0]:[16,0];h+=`<circle data-role="port" data-id="G:${g}" data-side="${sd}" cx="${p.x+o[0]/S.view.k}" cy="${p.y+o[1]/S.view.k}" r="${7/S.view.k}" fill="#7B1FA2" stroke="#fff" stroke-width="${2/S.view.k}" style="cursor:crosshair"/>`})}}}
+ if(sel.size>1){const r=S.nodes.find(q=>q.id===[...sel][0]);if(r){const b=box(r);h+=`<g pointer-events="none"><rect x="${b.x-4}" y="${b.y-24}" width="34" height="18" rx="4" fill="#F0A020"/><text x="${b.x+13}" y="${b.y-11}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">REF</text></g>`}}
+ S.nodes.filter(n=>sel.has(n.id)).forEach(n=>{const b=box(n);if(n.type!=='group')h+=`<rect x="${b.x-4}" y="${b.y-4}" width="${b.w+8}" height="${b.h+8}" rx="11" fill="none" stroke="#2a7fff" stroke-width="2" stroke-dasharray="6 4" pointer-events="none"/>`;
+  if(sel.size===1){h+=handles(n,b);['top','right','bottom','left'].forEach(s=>{const p=side(b,s,n),o=s==='top'?[0,-16]:s==='bottom'?[0,16]:s==='left'?[-16,0]:[16,0];h+=`<circle data-role="port" data-id="${n.id}" data-side="${s}" cx="${p.x+o[0]/S.view.k}" cy="${p.y+o[1]/S.view.k}" r="${7/S.view.k}" fill="#2a7fff" stroke="#fff" stroke-width="${2/S.view.k}" style="cursor:crosshair"/>`})}});
+ if(drag&&drag.mode==='resize'&&drag.moved){const n=S.nodes.find(q=>q.id===drag.id);if(n){const b=box(n),k=S.view.k,fs=12/k;h+=`<g pointer-events="none"><rect x="${b.x+b.w/2-48/k}" y="${b.y+b.h+8/k}" width="${96/k}" height="${20/k}" rx="${4/k}" fill="#2a7fff"/><text x="${b.x+b.w/2}" y="${b.y+b.h+22/k}" text-anchor="middle" font-size="${fs}" fill="#fff" font-family="Arial">${Math.round(b.w)} × ${Math.round(n.type==='img'?b.ih:b.h)}</text></g>`}}
+ if(poly&&poly.pts.length){const k=S.view.k,P=poly.pts,c=poly.cur;h+=`<polyline points="${P.map(q=>q.x+','+q.y).join(' ')}${c?' '+c.x+','+c.y:''}" fill="rgba(42,127,255,.08)" stroke="#2a7fff" stroke-width="${2/k}" stroke-dasharray="${6/k} ${4/k}" pointer-events="none"/>`;P.forEach((q,i)=>{h+=`<circle cx="${q.x}" cy="${q.y}" r="${(i===0?8:5)/k}" fill="${i===0?'#e8590c':'#fff'}" stroke="#2a7fff" stroke-width="${2/k}" pointer-events="none"/>`})}
+ S.nodes.filter(n=>n.shape==='custom'&&sel.has(n.id)).forEach(n=>{const b=box(n),k=S.view.k;ptsOf(n).forEach((q,i)=>{h+=`<circle data-role="vtx" data-id="${n.id}" data-i="${i}" cx="${b.x+q[0]*b.w}" cy="${b.y+q[1]*b.h}" r="${6/k}" fill="#fff" stroke="#e8590c" stroke-width="${2.4/k}" style="cursor:grab"/>`})});
+ if(selE){const ed=S.edges.find(e=>e.id===selE),g=ed&&edgeGeom(ed);if(g){const k=S.view.k,rr=8/k;
+  [['from',g.p],['to',g.q]].forEach(([w,pt])=>{h+=`<circle data-role="ehandle" data-end="${w}" cx="${pt.x}" cy="${pt.y}" r="${rr}" fill="#fff" stroke="#2a7fff" stroke-width="${3/k}" style="cursor:grab"/>`});
+  if(ed.route!=='straight')h+=`<rect data-role="ebend" x="${g.mid.x-6/k}" y="${g.mid.y-6/k}" width="${12/k}" height="${12/k}" rx="${2/k}" fill="#2a7fff" stroke="#fff" stroke-width="${1.5/k}" style="cursor:move"/>`}}
+ if(drag&&drag.mode==='marq'){const k=S.view.k;if(drag.kind==='box'){h+=`<rect x="${Math.min(drag.x0,drag.x1)}" y="${Math.min(drag.y0,drag.y1)}" width="${Math.abs(drag.x1-drag.x0)}" height="${Math.abs(drag.y1-drag.y0)}" fill="rgba(42,127,255,.10)" stroke="#2a7fff" stroke-width="${1.5/k}" stroke-dasharray="${6/k} ${4/k}" pointer-events="none"/>`}else{h+=`<polygon points="${drag.pts.map(q=>q.x+','+q.y).join(' ')}" fill="rgba(42,127,255,.10)" stroke="#2a7fff" stroke-width="${1.5/k}" stroke-dasharray="${6/k} ${4/k}" pointer-events="none"/>`}}
+ if(drag&&drag.mode==='ehandle'){const k=S.view.k;h+=`<line x1="${drag.fixed.x}" y1="${drag.fixed.y}" x2="${drag.x1}" y2="${drag.y1}" stroke="#F0A020" stroke-width="${2.4}" stroke-dasharray="5 4" pointer-events="none"/>`;if(drag.tgt){const b=box(drag.tgt),s=side(b,drag.side);h+=`<rect x="${b.x-3}" y="${b.y-3}" width="${b.w+6}" height="${b.h+6}" rx="10" fill="rgba(240,160,32,.12)" stroke="#F0A020" stroke-width="2.5" pointer-events="none"/><circle cx="${s.x}" cy="${s.y}" r="${7/k}" fill="#F0A020" stroke="#fff" stroke-width="${2/k}" pointer-events="none"/>`}}
+ if(connectDrag)h+=`<line x1="${connectDrag.x0}" y1="${connectDrag.y0}" x2="${connectDrag.x1}" y2="${connectDrag.y1}" stroke="#2a7fff" stroke-width="2.4" stroke-dasharray="5 4" marker-end="url(#mtmp)"/>`;
+ h+='</g>';svg.innerHTML=h;document.getElementById('empty').style.display=S.nodes.length?'none':'block';const zl=document.getElementById('zl');if(zl)zl.textContent=Math.round(S.view.k*100)+'%';
+}
+function w2(ev){const r=svg.getBoundingClientRect();return {x:(ev.clientX-r.left-S.view.x)/S.view.k,y:(ev.clientY-r.top-S.view.y)/S.view.k}}
+function snap(v){return document.getElementById('snap').checked?Math.round(v/10)*10:v}
+function hit(p,skip){const sg=String(skip).startsWith('G:')?skip.slice(2):null;const ns=S.nodes.filter(n=>n.type!=='group'&&n.id!==skip&&!(sg&&n.gid===sg)).reverse();for(const n of ns){const b=box(n);if(p.x>=b.x&&p.x<=b.x+b.w&&p.y>=b.y&&p.y<=b.y+b.h)return n}return null}
+function inside(g){const b=box(g);return S.nodes.filter(n=>n.id!==g.id&&n.type!=='group'&&(()=>{const c=box(n);return c.x+c.w/2>b.x&&c.x+c.w/2<b.x+b.w&&c.y+c.h/2>b.y&&c.y+c.h/2<b.y+b.h})())}
+function expandG(set){const gs=new Set();S.nodes.forEach(n=>{if(n.gid&&set.has(n.id))gs.add(n.gid)});if(gs.size)S.nodes.forEach(n=>{if(n.gid&&gs.has(n.gid))set.add(n.id)})}
+function doGroup(){const m=S.nodes.filter(n=>sel.has(n.id));if(m.length<2)return;const g='gp_'+Date.now().toString(36);m.forEach(n=>n.gid=g);push();refresh()}
+function pruneG(){S.edges=S.edges.filter(e=>[e.from,e.to].every(i=>!String(i).startsWith('G:')||S.nodes.some(n=>n.gid===String(i).slice(2))))}
+function doUngroup(){const gs=new Set(S.nodes.filter(n=>sel.has(n.id)&&n.gid).map(n=>n.gid));if(!gs.size)return;S.nodes.forEach(n=>{if(n.gid&&gs.has(n.gid))delete n.gid});pruneG();push();refresh()}
+const selEs=new Set();
+function setEs(ids){selEs.clear();ids.forEach(i=>selEs.add(i));selE=selEs.size===1?[...selEs][0]:null;if(selEs.size)sel.clear()}
+function EA(){return S.edges.filter(e=>selEs.has(e.id))}
+function nodeKeys(){const k=new Set(sel);S.nodes.forEach(n=>{if(sel.has(n.id)&&n.gid)k.add('G:'+n.gid)});return k}
+function pickE(f){const ids=S.edges.filter(f).map(e=>e.id);if(!ids.length){toast('No such arrows.',true);return}setEs(ids);refresh()}
+function pickSame(mode){const r=EA()[0];if(!r){toast('Select an arrow first.',true);return}const same=e=>(mode==='color'?e.color===r.color:mode==='dash'?!!e.dash===!!r.dash:mode==='route'?e.route===r.route:mode==='w'?e.w===r.w:(e.color===r.color&&!!e.dash===!!r.dash&&e.route===r.route&&e.w===r.w));pickE(same)}
+function arrowsOf(dir){const K=nodeKeys();if(!K.size){toast('Select a box first.',true);return}pickE(e=>dir==='out'?K.has(e.from):dir==='in'?K.has(e.to):(K.has(e.from)||K.has(e.to)))}
+function selNodes(){return S.nodes.filter(n=>sel.has(n.id))}
+function setShape(sh){selNodes().forEach(n=>{if(sh==='rect')delete n.shape;else{n.shape=sh;if(sh==='custom')ptsOf(n)}});push();refresh()}
+function flip(k){const T=selNodes(),all=T.every(n=>n[k]);T.forEach(n=>{n[k]=!all});push();refresh()}
+function eSet(k,v){EA().forEach(e=>{e[k]=typeof v==='function'?v(e):v});push();refresh()}
+function clickId(id){const b=document.getElementById(id);if(b)b.click()}
+const cmEl=document.createElement('div');cmEl.className='cm';cmEl.style.display='none';document.body.appendChild(cmEl);
+function hideCtx(){cmEl.style.display='none'}
+function buildCm(items,host){items.forEach(it=>{if(it.sep){const d=document.createElement('div');d.className='cs';host.appendChild(d);return}const d=document.createElement('div');d.className='ci'+(it.dis?' dis':'');d.textContent=it.t+(it.sub?'  ▸':'');
+ if(it.sub){const s=document.createElement('div');s.className='sub';buildCm(it.sub,s);d.appendChild(s)}else if(!it.dis)d.onclick=e=>{e.stopPropagation();hideCtx();it.f()};host.appendChild(d)})}
+function showCtx(x,y,items){cmEl.innerHTML='';buildCm(items,cmEl);cmEl.style.display='block';const w=cmEl.offsetWidth,h=cmEl.offsetHeight;cmEl.style.left=Math.max(4,Math.min(x,innerWidth-w-4))+'px';cmEl.style.top=Math.max(4,Math.min(y,innerHeight-h-4))+'px';cmEl.classList.toggle('flip',x>innerWidth-w-260)}
+const SHAPES=[['Rectangle','rect'],['Circle / ellipse','ellipse'],['Diamond','diamond'],['Hexagon','hexagon'],['Parallelogram','parallelogram'],['Triangle','triangle'],['Pentagon','pentagon'],['Octagon','octagon'],['Custom polygon (points)','custom']];
+function nodeMenu(){const T=selNodes(),multi=T.length>1,hasG=T.some(n=>n.gid);return [
+ {t:'Group',f:doGroup,dis:!multi},{t:'Ungroup',f:doUngroup,dis:!hasG},{sep:1},
+ {t:'Bring to front',f:()=>clickId('n_front')},{t:'Send to back',f:()=>clickId('n_back')},{t:'Duplicate',f:()=>clickId('n_dup')},{t:'Copy   (Ctrl+C)',f:()=>copySel(false)},{t:'Cut   (Ctrl+X)',f:()=>copySel(true)},{t:'Paste   (Ctrl+V)',f:()=>pasteClip()},{t:'Delete',f:delSel},{sep:1},
+ {t:'Align',dis:!multi,sub:[['Left','aL'],['Centre (vertical line)','aCH'],['Right','aR'],['Top','aT'],['Centre (horizontal line)','aCV'],['Bottom','aB']].map(a=>({t:a[0],f:()=>clickId(a[1])}))},
+ {t:'Even spacing',dis:T.length<3,sub:[{t:'Equal gaps across',f:()=>clickId('dH')},{t:'Equal gaps down',f:()=>clickId('dV')}]},
+ {t:'Arrange',dis:!multi,sub:[{t:'One row',f:()=>clickId('rowG')},{t:'One column',f:()=>clickId('colG')},{t:'Grid',f:()=>clickId('gridG')}]},{sep:1},
+ {t:'Shape',sub:SHAPES.map(s=>({t:s[0],f:()=>setShape(s[1])}))},
+ {t:(T.length&&T.every(n=>n.nofill)?'✓ ':'')+'Transparent (no fill)',f:()=>flip('nofill')},{t:(T.length&&T.every(n=>n.noline)?'✓ ':'')+'No border',f:()=>flip('noline')},{t:(T.length&&T.every(n=>n.dash)?'✓ ':'')+'Dashed border',f:()=>flip('dash')},{sep:1},
+ {t:'Select arrows of this box',sub:[{t:'Leaving the box',f:()=>arrowsOf('out')},{t:'Entering the box',f:()=>arrowsOf('in')},{t:'Both',f:()=>arrowsOf('both')}]}]}
+function edgeMenu(){const E=EA(),many=E.length>1;return [
+ {t:many?E.length+' arrows selected':'Arrow',dis:true},{sep:1},
+ {t:'Reverse direction',f:()=>{E.forEach(e=>{[e.from,e.to]=[e.to,e.from];[e.fs,e.ts]=[e.ts,e.fs]});push();refresh()}},
+ {t:'Routing',sub:['elbow','curve','straight'].map(r=>({t:(E.every(e=>e.route===r)?'✓ ':'')+r,f:()=>eSet('route',r)}))},
+ {t:(E.every(e=>e.dash)?'✓ ':'')+'Dashed',f:()=>{const all=E.every(e=>e.dash);eSet('dash',!all)}},{t:(E.every(e=>e.arrow)?'✓ ':'')+'Arrow head',f:()=>{const all=E.every(e=>e.arrow);eSet('arrow',!all)}},
+ {t:'Thickness',sub:[['Thin',1.2],['Normal',1.8],['Thick',3],['Extra thick',5]].map(a=>({t:a[0],f:()=>eSet('w',a[1])}))},
+ {t:'Colour',sub:[['Grey','#8a8a8a'],['Black','#222222'],['Green','#1B5E20'],['Blue','#2F4F8F'],['Brown','#8A5A2B'],['Red','#B5524A']].map(a=>({t:a[0],f:()=>eSet('color',a[1])}))},{sep:1},
+ {t:'Select same type',sub:[['Same colour','color'],['Same solid / dashed','dash'],['Same routing','route'],['Same thickness','w'],['Same in everything','all']].map(a=>({t:a[0],f:()=>pickSame(a[1])}))},{t:'Delete',f:delSel}]}
+function canvasMenu(){return [
+ {t:'Paste here',f:()=>pasteClip(lastW)},{t:'Paste   (Ctrl+V)',f:()=>pasteClip()},{sep:1},
+ {t:'Add / refresh legend',f:addLegend},{t:'Add text box',f:()=>clickId('bText')},{t:'Add group frame',f:()=>clickId('bGroup')},{t:'Add shape',sub:SHAPES.slice(1).map(s=>({t:s[0],f:()=>{const b=document.querySelector('.bShape[data-shape="'+s[1]+'"]');if(b)b.click()}})).concat([{t:'Transparent box',f:()=>{const b=document.querySelector('.bShape[data-clear]');if(b)b.click()}}])},{sep:1},
+ {t:'Select all boxes',f:()=>clickId('bAll')},{t:'Select all arrows',f:()=>pickE(()=>true)},{sep:1},
+ {t:'Undo',f:()=>clickId('bUndo')},{t:'Redo',f:()=>clickId('bRedo')},{t:'Fit whole chart',f:()=>clickId('bFit')},{sep:1},
+ {t:(document.getElementById('chk').checked?'✓ ':'')+'Gridlines',f:()=>{const c=document.getElementById('chk');c.checked=!c.checked;render()}},
+ {t:(document.getElementById('guides').checked?'✓ ':'')+'Alignment guides',f:()=>{const c=document.getElementById('guides');c.checked=!c.checked}},
+ {t:(document.getElementById('snap').checked?'✓ ':'')+'Snap to 10 px grid',f:()=>{const c=document.getElementById('snap');c.checked=!c.checked}}]}
+svg.addEventListener('contextmenu',ev=>{ev.preventDefault();lastW=w2(ev);const t=ev.target.closest('[data-role]'),role=t&&t.dataset.role,id=t&&t.dataset.id;let m;
+ if(role==='node'){if(!sel.has(id)){selE=null;selEs.clear();selEs.clear();sel.clear();sel.add(id);expandG(sel)}refresh();m=nodeMenu()}
+ else if(role==='edge'){if(!selEs.has(id))setEs([id]);refresh();m=edgeMenu()}
+ else{refresh();m=canvasMenu()}
+ showCtx(ev.clientX,ev.clientY,m)});
+['click','wheel','blur','resize'].forEach(e=>window.addEventListener(e,()=>hideCtx(),true));document.addEventListener('keydown',ev=>{if(ev.key==='Escape')hideCtx()},true);
+let CLIP=null,pasteN=0,lastW=null;
+function copySel(cut){const T=S.nodes.filter(n=>sel.has(n.id));if(!T.length){toast('Select a box first.',true);return}const ids=new Set(T.map(n=>n.id)),gk=new Set(T.filter(n=>n.gid).map(n=>'G:'+n.gid));
+ const E=S.edges.filter(e=>(ids.has(e.from)||gk.has(e.from))&&(ids.has(e.to)||gk.has(e.to)));
+ CLIP={nodes:JSON.parse(JSON.stringify(T)),edges:JSON.parse(JSON.stringify(E))};pasteN=0;try{localStorage.setItem('flowEditorClip',JSON.stringify(CLIP))}catch(e){}
+ toast((cut?'Cut ':'Copied ')+T.length+(T.length>1?' boxes':' box')+(E.length?' and '+E.length+(E.length>1?' arrows':' arrow'):''));if(cut)delSel()}
+function pasteClip(at){let C=CLIP;if(!C){try{C=JSON.parse(localStorage.getItem('flowEditorClip')||'null')}catch(e){}}if(!C||!C.nodes||!C.nodes.length){toast('Nothing copied yet.',true);return}
+ pasteN++;const map={},gmap={};let x0=1e9,y0=1e9;C.nodes.forEach(n=>{x0=Math.min(x0,n.x);y0=Math.min(y0,n.y)});
+ const dx=at?at.x-x0:30*pasteN,dy=at?at.y-y0:30*pasteN;sel.clear();selEs.clear();selE=null;
+ C.nodes.forEach(n=>{const c=JSON.parse(JSON.stringify(n)),nid='n_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);map[n.id]=nid;c.id=nid;c.x=n.x+dx;c.y=n.y+dy;if(c.gid){gmap[c.gid]=gmap[c.gid]||('gp_'+Date.now().toString(36)+Math.random().toString(36).slice(2,4));c.gid=gmap[c.gid]}if(c.type==='group')S.nodes.unshift(c);else S.nodes.push(c);sel.add(nid)});
+ C.edges.forEach(e=>{const m=i=>String(i).startsWith('G:')?(gmap[i.slice(2)]?'G:'+gmap[i.slice(2)]:null):map[i];const f=m(e.from),t=m(e.to);if(!f||!t)return;const c=JSON.parse(JSON.stringify(e));c.id='e'+(S.seq++);c.from=f;c.to=t;S.edges.push(c)});
+ push();refresh();toast('Pasted '+C.nodes.length+(C.nodes.length>1?' boxes':' box'))}
+document.addEventListener('keydown',ev=>{if(/INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)||!(ev.ctrlKey||ev.metaKey))return;const k=ev.key.toLowerCase();if(k==='c'){ev.preventDefault();copySel(false)}else if(k==='x'){ev.preventDefault();copySel(true)}else if(k==='v'){ev.preventDefault();pasteClip()}});
+function addLegend(){
+ const old=S.nodes.filter(n=>n.leg);let ox=null,oy=null;if(old.length){ox=Math.min(...old.map(n=>n.x));oy=Math.min(...old.map(n=>n.y))}
+ const oid=new Set(old.map(n=>n.id));S.edges=S.edges.filter(e=>!oid.has(e.from)&&!oid.has(e.to));S.nodes=S.nodes.filter(n=>!n.leg);
+ if(!S.nodes.length){toast('Add some boxes first; the legend is built from the chart.',true);return}
+ const low=c=>String(c||'').toLowerCase(),fr={},bx={},ar={},reps=[];
+ const rgb=c=>{let t=String(c||'').replace('#','');if(t.length===3)t=t.split('').map(x=>x+x).join('');const m=/^([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(t);return m?[parseInt(m[1],16),parseInt(m[2],16),parseInt(m[3],16)]:null};
+ const cd=(a,b)=>{const x=rgb(a),y=rgb(b);return x&&y?Math.hypot(x[0]-y[0],x[1]-y[1],x[2]-y[2]):(a===b?0:1e9)};
+ const rp=c=>{const k=low(c);for(const r of reps)if(cd(r,k)<80)return r;reps.push(k);return k};
+ const cname=c=>{const q=rgb(c);if(!q)return 'Coloured';const [r,g,b]=q.map(v=>v/255),mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;if(mx<.2)return 'Black';if(d<.12)return mx>.85?'White':'Grey';let h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h=(h*60+360)%360;return h<15||h>=345?'Red':h<45?'Orange':h<70?'Yellow':h<165?'Green':h<200?'Cyan':h<255?'Blue':h<290?'Purple':'Pink'};
+ const isFr=n=>n.type==='group'||(n.w>=300&&(n.h||0)>=180);
+ S.nodes.forEach(n=>{const c=rp(n.color);if(isFr(n)){(fr[c]=fr[c]||[]).push(n.title)}else bx[c]=1});
+ S.edges.forEach(e=>{const c=rp(e.color),k=c+'|'+(e.dash?1:0);ar[k]={color:c,dash:!!e.dash}});
+ const NAMES={'#1b5e20':'Green boxes (edit this label)','#2f4f8f':'Blue boxes (edit this label)','#8a5a2b':'Brown boxes (edit this label)','#555':'Grey boxes (edit this label)','#555555':'Grey boxes (edit this label)'};
+ const hue=c=>{const q=rgb(c);if(!q)return 'other';const [r,g,b]=q;return (r>g+40&&b>g+40)?'purple':(b>r+40&&b>g)?(g>=110?'lblue':'other'):(r>g+40&&r>b+40)?'red':'dark'};
+ const ARL={lblue:'Light-blue arrows (edit this label)',red:'Red or brown arrows (edit this label)',purple:'Purple arrows (edit this label)',dark:'Dark arrows (edit this label)',other:'Other arrows (edit this label)'};
+ const rows=[];
+ const fk=Object.keys(fr);if(fk.length){rows.push({h:'Frames'});fk.forEach(c=>{const t=[...new Set(fr[c].filter(Boolean))].join(' / ');rows.push({k:'frame',c,l:t||(cname(c)+' frame (edit this label)')})})}
+ const bk=Object.keys(bx);if(bk.length){rows.push({h:'Boxes'});bk.forEach(c=>rows.push({k:'box',c,l:NAMES[c]||(cname(c)+' boxes (edit this label)')}))}
+ const ak=Object.values(ar);if(ak.length){rows.push({h:'Arrows'});const seenL={};ak.forEach(a=>{const l=(hue(a.color)==='other'?(cname(a.color)+' arrow (edit this label)'):ARL[hue(a.color)])+(a.dash?' (dashed: supporting link)':'');if(seenL[l])return;seenL[l]=1;rows.push({k:'arrow',c:a.color,dash:a.dash,l})})}
+ const bd=bounds(),X=ox!=null?ox:bd.x1+60,Y=oy!=null?oy:bd.y0,gid='gp_'+Date.now().toString(36),RH=34,W=330,H=44+rows.length*RH+10;
+ const mk=o=>Object.assign({id:'lg_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),type:'text',leg:true,gid,color:GRY,fill:'#fff',fs:12,w:100,h:0,title:''},o);
+ const out=[mk({type:'group',x:X,y:Y,w:W,h:H,title:'Legend',color:GRY,fill:'#FFFFFF'})];const edges=[];
+ let y=Y+40;
+ rows.forEach(r=>{if(r.h){out.push(mk({x:X+14,y,w:W-28,h:20,title:r.h,fs:12,nofill:true,noline:true,st:{t:{al:'start',b:true}}}));y+=RH-6;return}
+  if(r.k==='arrow'){const a1=mk({x:X+16,y:y+4,w:10,h:8,fs:6,nofill:true,noline:true}),a2=mk({x:X+66,y:y+4,w:10,h:8,fs:6,nofill:true,noline:true});out.push(a1,a2);
+   edges.push({id:'e'+(S.seq++),from:a1.id,to:a2.id,fs:'right',ts:'left',route:'straight',color:r.c,w:2.2,dash:r.dash,label:'',arrow:true,bend:0})}
+  else out.push(mk({x:X+16,y:y+3,w:56,h:22,fs:6,title:'',color:r.c,fill:r.k==='frame'?'#fff':'#f4f8f2',nofill:r.k==='frame',bw:2}));
+  out.push(mk({x:X+92,y:y-1,w:W-106,h:0,title:r.l,fs:12,nofill:true,noline:true,st:{t:{al:'start'}}}));y+=RH});
+ out.forEach(n=>{if(n.type==='group')S.nodes.unshift(n);else S.nodes.push(n)});edges.forEach(e=>S.edges.push(e));
+ sel.clear();selEs.clear();selE=null;out.forEach(n=>sel.add(n.id));push();refresh();toast('Legend '+(old.length?'refreshed':'added')+'. Click a label to edit its text; the whole legend moves as one group.')}
+function push(){hist.push(JSON.stringify(S));if(hist.length>80)hist.shift();fut=[];saveState()}
+function undo(){if(!hist.length)return;fut.push(JSON.stringify(S));S=JSON.parse(hist.pop());sel.clear();selE=null;selEs.clear();refresh()}
+function redo(){if(!fut.length)return;hist.push(JSON.stringify(S));S=JSON.parse(fut.pop());refresh()}
+function refresh(){render();inspector();saveState();const m=document.getElementById('msel');if(m)m.textContent=sel.size?' '+sel.size+' selected':''}
+svg.addEventListener('pointerdown',ev=>{ev.preventDefault();if(ev.button===2)return;if(poly){polyClick(ev);return}if(document.activeElement&&document.activeElement!==document.body&&document.activeElement.blur)document.activeElement.blur();getSelection&&getSelection().removeAllRanges();
+ const t=ev.target.closest('[data-role]');const role=t&&t.dataset.role,id=t&&t.dataset.id,p=w2(ev);svg.setPointerCapture(ev.pointerId);
+ if(role==='vtx'){drag={mode:'vtx',id:t.dataset.id,i:+t.dataset.i,moved:false};return}
+ if(role==='ehandle'){const ed=S.edges.find(e=>e.id===selE),g=edgeGeom(ed);drag={mode:'ehandle',end:t.dataset.end,fixed:t.dataset.end==='from'?g.q:g.p,x1:p.x,y1:p.y,tgt:null,side:null};render();return}
+ if(role==='ebend'){const ed=S.edges.find(e=>e.id===selE);drag={mode:'ebend',x:p.x,y:p.y,b0:ed.bend||0,moved:false};return}
+ if(role==='port'){connectDrag={from:id,side:t.dataset.side,x0:+t.getAttribute('cx'),y0:+t.getAttribute('cy'),x1:p.x,y1:p.y};drag={mode:'connect'};return}
+ if(role==='handle'){const n=S.nodes.find(q=>q.id===id),b=box(n);drag={mode:'resize',id,hd:t.dataset.h,x:p.x,y:p.y,o:{x:n.x,y:n.y,w:n.w,h:b.h,ih:b.ih},moved:false};return}
+ if(role==='node'){const n=S.nodes.find(q=>q.id===id);selE=null;selEs.clear();
+  if(ev.shiftKey){sel.has(id)?sel.delete(id):sel.add(id)}else if(!sel.has(id)){sel.clear();sel.add(id)}
+  expandG(sel);const ids=new Set(sel);if(n.type==='group'&&!ev.altKey)inside(n).forEach(c=>ids.add(c.id));
+  drag={mode:'move',ids:[...ids],x:p.x,y:p.y,orig:Object.fromEntries([...ids].map(i=>{const q=S.nodes.find(z=>z.id===i);return [i,{x:q.x,y:q.y}]})),moved:false};drag.bb=(()=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;ids.forEach(i=>{const b=box(S.nodes.find(z=>z.id===i));x0=Math.min(x0,b.x);y0=Math.min(y0,b.y);x1=Math.max(x1,b.x+b.w);y1=Math.max(y1,b.y+b.h)});return {x0,y0,x1,y1}})();refresh();return}
+ if(role==='edge'){if(ev.shiftKey){selEs.has(id)?selEs.delete(id):selEs.add(id);setEs([...selEs])}else if(!selEs.has(id))setEs([id]);sel.clear();
+  const ed=S.edges.find(q=>q.id===id),fa=ed&&S.nodes.find(q=>q.id===ed.from),ta=ed&&S.nodes.find(q=>q.id===ed.to),isA=q=>q&&q.nofill&&q.noline&&!q.title&&(q.w||0)<=40;
+  if(!ev.shiftKey&&isA(fa)&&isA(ta)){const ids=[fa.id,ta.id];drag={mode:'move',ids,x:p.x,y:p.y,orig:Object.fromEntries(ids.map(i=>{const q=S.nodes.find(z=>z.id===i);return [i,{x:q.x,y:q.y}]})),moved:false};drag.bb=(()=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;ids.forEach(i=>{const b=box(S.nodes.find(z=>z.id===i));x0=Math.min(x0,b.x);y0=Math.min(y0,b.y);x1=Math.max(x1,b.x+b.w);y1=Math.max(y1,b.y+b.h)});return {x0,y0,x1,y1}})()}
+  refresh();return}
+ if(selMode!=='pan'||ev.shiftKey){const kind=selMode==='lasso'?'lasso':'box';if(!ev.shiftKey)sel.clear();selE=null;selEs.clear();drag={mode:'marq',kind,pts:[p],x0:p.x,y0:p.y,x1:p.x,y1:p.y};render();return}
+ sel.clear();selE=null;selEs.clear();drag={mode:'pan',sx:ev.clientX,sy:ev.clientY,vx:S.view.x,vy:S.view.y};refresh();
+});
+svg.addEventListener('pointermove',ev=>{if(poly){const p=w2(ev);poly.cur={x:snap(p.x),y:snap(p.y)};render();return}if(!drag)return;const p=w2(ev);
+ if(drag.mode==='pan'){S.view.x=drag.vx+ev.clientX-drag.sx;S.view.y=drag.vy+ev.clientY-drag.sy;render()}
+ else if(drag.mode==='move'){const dx=p.x-drag.x,dy=p.y-drag.y;if(!drag.moved&&Math.hypot(dx,dy)<3)return;drag.moved=true;let ax_=dx,ay_=dy,gx=false,gy=false;drag.guides=[];
+  if(document.getElementById('guides').checked&&drag.bb){const B=drag.bb,th=6/S.view.k,X0=B.x0+dx,X1=B.x1+dx,Y0=B.y0+dy,Y1=B.y1+dy,mx=[X0,(X0+X1)/2,X1],my=[Y0,(Y0+Y1)/2,Y1],ids=new Set(drag.ids);let bx=null,by=null;
+   S.nodes.forEach(o=>{if(ids.has(o.id))return;const b=box(o),tx=[b.x,b.x+b.w/2,b.x+b.w],ty=[b.y,b.y+b.h/2,b.y+b.h];
+    tx.forEach(t=>mx.forEach(m=>{const d=t-m;if(Math.abs(d)<th&&(!bx||Math.abs(d)<Math.abs(bx.d)))bx={d,t,o:b}}));ty.forEach(t=>my.forEach(m=>{const d=t-m;if(Math.abs(d)<th&&(!by||Math.abs(d)<Math.abs(by.d)))by={d,t,o:b}}))});
+   if(bx){ax_=dx+bx.d;gx=true}if(by){ay_=dy+by.d;gy=true}
+   const nx0=B.x0+ax_,nx1=B.x1+ax_,ny0=B.y0+ay_,ny1=B.y1+ay_;
+   if(bx)drag.guides.push({v:true,p:bx.t,a:Math.min(ny0,bx.o.y)-12,b:Math.max(ny1,bx.o.y+bx.o.h)+12});if(by)drag.guides.push({v:false,p:by.t,a:Math.min(nx0,by.o.x)-12,b:Math.max(nx1,by.o.x+by.o.w)+12})}
+  drag.ids.forEach(i=>{const q=S.nodes.find(z=>z.id===i);q.x=gx?drag.orig[i].x+ax_:snap(drag.orig[i].x+ax_);q.y=gy?drag.orig[i].y+ay_:snap(drag.orig[i].y+ay_)});render()}
+ else if(drag.mode==='resize'){const n=S.nodes.find(q=>q.id===drag.id),o=drag.o,hd=drag.hd,dx=p.x-drag.x,dy=p.y-drag.y;drag.moved=true;
+  const sn=v=>document.getElementById('snap').checked?Math.round(v/10)*10:v,isImg=n.type==='img',MINW=60,MINH=isImg?24:30;
+  let L=o.x,R=o.x+o.w,T=o.y,B=o.y+o.h;           // every edge starts where it was; only grabbed edges move
+  if(hd.includes('e'))R=sn(R+dx);if(hd.includes('w'))L=sn(L+dx);if(hd.includes('s'))B=sn(B+dy);if(hd.includes('n'))T=sn(T+dy);
+  if(R-L<MINW){if(hd.includes('w'))L=R-MINW;else R=L+MINW}
+  if(B-T<(isImg?o.h-o.ih+MINH:MINH)){const m=isImg?o.h-o.ih+MINH:MINH;if(hd.includes('n'))T=B-m;else B=T+m}
+  if(ev.shiftKey&&isImg&&hd.length===2){const r=o.ih/(o.w-6),w=R-L,ih=(w-6)*r,hOther=o.h-o.ih;B=hd.includes('s')?T+hOther+ih:B;if(hd.includes('n'))T=B-hOther-ih}
+  n.x=L;n.y=T;n.w=R-L;
+  if(isImg)n.ih=Math.round((B-T)-(o.h-o.ih));else n.h=Math.round(B-T);
+  render()}
+ else if(drag.mode==='connect'){connectDrag.x1=p.x;connectDrag.y1=p.y;render()}
+ else if(drag.mode==='vtx'){const n=S.nodes.find(q=>q.id===drag.id);if(n){const b=box(n),P=ptsOf(n);P[drag.i]=[Math.max(0,Math.min(1,(p.x-b.x)/b.w)),Math.max(0,Math.min(1,(p.y-b.y)/b.h))];drag.moved=true;render()}}
+ else if(drag.mode==='ehandle'){drag.x1=p.x;drag.y1=p.y;const tg=hit(p,'');drag.tgt=tg;if(tg){const b=box(tg);let best=1e9;['top','right','bottom','left'].forEach(s=>{const q=side(b,s),d=Math.hypot(q.x-p.x,q.y-p.y);if(d<best){best=d;drag.side=s}})}render()}
+ else if(drag.mode==='ebend'){const ed=S.edges.find(e=>e.id===selE),g=edgeGeom(ed);if(!g)return;const ph=g.p.nx!==0,qh=g.q.nx!==0,dx=p.x-drag.x,dy=p.y-drag.y;
+  if(ed.route==='elbow'){if(ph&&qh)ed.bend=Math.round(drag.b0+dx);else if(!ph&&!qh)ed.bend=Math.round(drag.b0+dy)}else ed.bend=Math.round(drag.b0+(ph?dy:dx));drag.moved=true;render()}
+ else if(drag.mode==='marq'){drag.x1=p.x;drag.y1=p.y;if(drag.kind==='lasso')drag.pts.push(p);render()}});
+svg.addEventListener('pointerup',ev=>{if(!drag)return;const p=w2(ev);
+ if(drag.mode==='connect'){const tgt=hit(p,connectDrag.from);if(tgt){S.edges.push({id:'e'+(S.seq++),from:connectDrag.from,to:(ev.shiftKey&&tgt.gid)?('G:'+tgt.gid):tgt.id,fs:connectDrag.side,ts:'auto',route:'elbow',color:GRY,w:1.8,dash:false,label:'',arrow:true,bend:0});push();selE=S.edges[S.edges.length-1].id;sel.clear()}connectDrag=null}
+ else if(drag.mode==='vtx'){if(drag.moved)push()}
+ else if(drag.mode==='ehandle'){const ed=S.edges.find(e=>e.id===selE);if(ed&&drag.tgt){const other=drag.end==='from'?ed.to:ed.from;if(drag.tgt.id!==other){if(drag.end==='from'){ed.from=drag.tgt.id;ed.fs=drag.side}else{ed.to=drag.tgt.id;ed.ts=drag.side}push()}}}
+ else if(drag.mode==='marq'){const d=drag;let hits;
+  if(d.kind==='box'){const x0=Math.min(d.x0,d.x1),x1=Math.max(d.x0,d.x1),y0=Math.min(d.y0,d.y1),y1=Math.max(d.y0,d.y1);
+   hits=S.nodes.filter(n=>{const b=box(n);if(n.type==='group')return b.x>=x0&&b.y>=y0&&b.x+b.w<=x1&&b.y+b.h<=y1;return b.x<=x1&&b.x+b.w>=x0&&b.y<=y1&&b.y+b.h>=y0})}
+  else{const P=d.pts,inside=(x,y)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a.y>y)!==(b.y>y)&&x<(b.x-a.x)*(y-a.y)/(b.y-a.y)+a.x)c=!c}return c};
+   hits=P.length<3?[]:S.nodes.filter(n=>{if(n.type==='group')return false;const b=box(n);return inside(b.x+b.w/2,b.y+b.h/2)})}
+  hits.forEach(n=>sel.add(n.id));expandG(sel);{const pin=(P,x,y)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a.y>y)!==(b.y>y)&&x<(b.x-a.x)*(y-a.y)/(b.y-a.y)+a.x)c=!c}return c},bx=[Math.min(d.x0,d.x1),Math.max(d.x0,d.x1),Math.min(d.y0,d.y1),Math.max(d.y0,d.y1)];S.edges.forEach(ed=>{const g=edgeGeom(ed);if(!g||!g.mid)return;const ok=d.kind==='box'?(g.mid.x>=bx[0]&&g.mid.x<=bx[1]&&g.mid.y>=bx[2]&&g.mid.y<=bx[3]):(d.pts.length>=3&&pin(d.pts,g.mid.x,g.mid.y));if(ok)selEs.add(ed.id)});selE=selEs.size===1?[...selEs][0]:null}}
+ else if(drag.moved)push();drag=null;refresh()});
+function zoomAt(f,cx,cy){const k0=S.view.k,k=Math.min(4,Math.max(.05,k0*f));S.view.x=cx-(cx-S.view.x)*k/k0;S.view.y=cy-(cy-S.view.y)*k/k0;S.view.k=k;render()}
+function zoomC(f){const r=svg.getBoundingClientRect();zoomAt(f,r.width/2,r.height/2)}
+svg.addEventListener('wheel',ev=>{ev.preventDefault();const r=svg.getBoundingClientRect();
+ if(ev.ctrlKey||ev.metaKey)zoomAt(Math.exp(-ev.deltaY*.0015),ev.clientX-r.left,ev.clientY-r.top);
+ else{S.view.x-=ev.shiftKey?ev.deltaY:ev.deltaX;S.view.y-=ev.shiftKey?0:ev.deltaY;render()}},{passive:false});
+window.addEventListener('wheel',ev=>{if(ev.ctrlKey||ev.metaKey)ev.preventDefault()},{passive:false});
+document.getElementById('zIn').onclick=()=>zoomC(1.2);document.getElementById('zOut').onclick=()=>zoomC(1/1.2);document.getElementById('z100').onclick=()=>{const r=svg.getBoundingClientRect();zoomAt(1/S.view.k,r.width/2,r.height/2)};document.getElementById('zFit').onclick=()=>fit();
+// panel splitters (sizes are fixed until you drag them)
+const PW=(()=>{try{return JSON.parse(localStorage.getItem('flowPanelsV1'))||{}}catch(e){return {}}})();
+function applyPanels(){const m=document.getElementById('main');if(PW.lib)m.style.setProperty('--libw',PW.lib+'px');if(PW.insp)m.style.setProperty('--inspw',PW.insp+'px');document.getElementById('pwL').classList.toggle('hid',!!PW.libHid);document.getElementById('pwR').classList.toggle('hid',!!PW.inspHid);render()}
+function savePanels(){try{localStorage.setItem('flowPanelsV1',JSON.stringify(PW))}catch(e){}}
+function splitter(id,pane,key,hidKey,dir,min,max){const s=document.getElementById(id),p=document.getElementById(pane);let x0=0,w0=0;
+ s.addEventListener('pointerdown',ev=>{ev.preventDefault();s.setPointerCapture(ev.pointerId);x0=ev.clientX;w0=p.getBoundingClientRect().width;s.classList.add('drag');document.body.classList.add('dragging')});
+ s.addEventListener('pointermove',ev=>{if(!s.classList.contains('drag'))return;PW[key]=Math.round(Math.min(max,Math.max(min,w0+dir*(ev.clientX-x0))));PW[hidKey]=false;applyPanels()});
+ s.addEventListener('pointerup',()=>{s.classList.remove('drag');document.body.classList.remove('dragging');savePanels()});
+ s.addEventListener('dblclick',()=>{PW[hidKey]=!PW[hidKey];savePanels();applyPanels()})}
+splitter('splL','pwL','lib','libHid',1,130,700);splitter('splR','pwR','insp','inspHid',-1,200,800);
+document.querySelectorAll('.sb button').forEach(b=>b.onclick=()=>{const e=document.getElementById(b.dataset.p),a=b.dataset.a,s=Math.max(80,e.clientHeight*.7);if(a==='top')e.scrollTo({top:0,behavior:'smooth'});else if(a==='bot')e.scrollTo({top:e.scrollHeight,behavior:'smooth'});else e.scrollBy({top:a==='up'?-s:s,behavior:'smooth'})});
+document.addEventListener('keydown',ev=>{if(/INPUT|TEXTAREA|SELECT/.test(ev.target.tagName))return;if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='a'){ev.preventDefault();document.getElementById('bAll').click();return}if(ev.ctrlKey||ev.metaKey){if(ev.key==='='||ev.key==='+'){ev.preventDefault();zoomC(1.2)}else if(ev.key==='-'){ev.preventDefault();zoomC(1/1.2)}else if(ev.key==='0'){ev.preventDefault();document.getElementById('z100').click()}}});
+
+function delSel(){const I=new Set(selEs);if(selE)I.add(selE);if(I.size)S.edges=S.edges.filter(e=>!I.has(e.id));if(sel.size){const ids=new Set(sel);S.edges=S.edges.filter(e=>!ids.has(e.from)&&!ids.has(e.to));S.nodes=S.nodes.filter(n=>!ids.has(n.id));pruneG();sel.clear()}else if(!I.size){toast('Click a box or an arrow first, then delete.',true);return}selE=null;selEs.clear();push();refresh()}
+document.getElementById('bDel').onclick=delSel;
+document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>{selMode=b.dataset.m;document.querySelectorAll('#modes button').forEach(x=>x.classList.toggle('on',x===b));svg.style.cursor=selMode==='pan'?'':'crosshair'});
+svg.addEventListener('dblclick',ev=>{let tt=ev.target.closest&&ev.target.closest('[data-role=node]');if(!tt){const L=document.elementsFromPoint(ev.clientX,ev.clientY).map(x=>x.closest&&x.closest('[data-role=node]')).filter(Boolean);tt=L.find(x=>{const q=S.nodes.find(n=>n.id===x.dataset.id);return q&&q.type!=='group'})||L[0]}if(!tt)return;sel.clear();sel.add(tt.dataset.id);selE=null;selEs.clear();refresh();const el=document.getElementById('n_title');if(el){el.focus();el.select()}});
+document.addEventListener('keydown',ev=>{if(/INPUT|TEXTAREA|SELECT/.test(ev.target.tagName))return;
+ if((ev.ctrlKey||ev.metaKey)&&ev.key==='z'){ev.preventDefault();undo();return}if((ev.ctrlKey||ev.metaKey)&&ev.key==='y'){ev.preventDefault();redo();return}
+ if(ev.key==='Delete'||ev.key==='Backspace'){ev.preventDefault();delSel()}
+ const st=ev.shiftKey?10:1,m={ArrowLeft:[-st,0],ArrowRight:[st,0],ArrowUp:[0,-st],ArrowDown:[0,st]}[ev.key];if(m&&sel.size){ev.preventDefault();sel.forEach(i=>{const n=S.nodes.find(q=>q.id===i);n.x+=m[0];n.y+=m[1]});push();refresh()}});
+function F(label,html){return `<label>${label}</label>${html}`}
+function det(title,inner,open=true){return `<details ${open?'open':''}><summary>${title}</summary>${inner}</details>`}
+function sstyle(label,k,T,pre=''){const n=T[0],s=st(n,k);const fo=Object.keys(FF).map(f=>`<option value="${f}" ${f===s.font?'selected':''}>${{tnr:'Times New Roman',arial:'Arial',calibri:'Calibri',georgia:'Georgia',mono:'Monospace'}[f]}</option>`).join('');
+ return det(label,pre+`<div class="row"><span>Size</span><input type="number" id="s_${k}_fs" min="6" max="60" value="${s.fs}" style="width:56px"><span>Colour</span><input type="color" id="s_${k}_color" value="${/^#[0-9a-f]{6}$/i.test(s.color)?s.color:'#111111'}"></div>
+ <div class="row" style="margin-top:4px"><label style="margin:0"><input type="checkbox" id="s_${k}_b" ${s.b?'checked':''}> bold</label><label style="margin:0"><input type="checkbox" id="s_${k}_i" ${s.i?'checked':''}> italic</label></div>
+ <div class="row" style="margin-top:4px"><select id="s_${k}_font" style="flex:1">${fo}</select><select id="s_${k}_al" style="width:78px"><option value="start" ${s.al==='start'?'selected':''}>left</option><option value="middle" ${s.al==='middle'?'selected':''}>centre</option><option value="end" ${s.al==='end'?'selected':''}>right</option></select></div>`)}
+function bindStyle(k,T){const set=(p,v)=>T.forEach(n=>{n.st=n.st||{};n.st[k]=n.st[k]||{};n.st[k][p]=v});
+ [['fs',Number,'input'],['color',x=>x,'input'],['b',x=>x,'change'],['i',x=>x,'change'],['font',x=>x,'change'],['al',x=>x,'change']].forEach(([p,f,ev])=>{const el=document.getElementById(`s_${k}_${p}`);if(!el)return;el.addEventListener(ev,()=>{set(p,f(el.type==='checkbox'?el.checked:el.value));render()});el.addEventListener('change',()=>push())})}
+function inspector(){
+ if((selE||selEs.size)&&!sel.size){const E=EA(),e=E[0];if(!e){insp.innerHTML='';return}
+  const sd=v=>['auto','top','right','bottom','left'].map(s=>`<option ${s===v?'selected':''}>${s}</option>`).join('');
+  insp.innerHTML=`<h4>${E.length>1?E.length+' arrows selected (changes apply to all)':'Connection'}</h4><details open><summary>Label</summary>`+F('Text shown on the line',`<input type="text" id="e_label" value="${esc(e.label)}">`)+
+  `<div class="row" style="margin-top:4px"><span>Label size</span><input type="number" id="e_lfs" min="6" max="40" value="${e.lfs||12}" style="width:56px"><span>Colour</span><input type="color" id="e_lc" value="${e.lc||'#333333'}"></div></details><details open><summary>Line</summary>`+
+  F('Routing',`<select id="e_route">${['elbow','curve','straight'].map(s=>`<option ${s===e.route?'selected':''}>${s}</option>`).join('')}</select>`)+
+  F('Leaves the first box from',`<select id="e_fs">${sd(e.fs)}</select>`)+F('Enters the second box at',`<select id="e_ts">${sd(e.ts)}</select>`)+
+  F('Bend / bulge',`<input type="range" id="e_bend" min="-300" max="300" value="${e.bend||0}">`)+
+  F('Thickness',`<input type="range" id="e_w" min="1" max="8" step=".2" value="${e.w}">`)+
+  `<div class="row" style="margin-top:6px"><span>Line colour</span><input type="color" id="e_color" value="${e.color}"></div>`+
+  `<label><input type="checkbox" id="e_dash" ${e.dash?'checked':''}> dashed</label><label><input type="checkbox" id="e_arrow" ${e.arrow?'checked':''}> arrow head</label></details>`+
+  `<button id="e_rev">Reverse direction</button><button id="e_del">Delete</button>`;
+  const bind=(id,k,f=x=>x)=>{const el=document.getElementById(id);el.addEventListener('input',()=>{E.forEach(q=>{q[k]=f(el.type==='checkbox'?el.checked:el.value)});render()});el.addEventListener('change',()=>push())};
+  bind('e_label','label');bind('e_lfs','lfs',Number);bind('e_lc','lc');bind('e_route','route');bind('e_fs','fs');bind('e_ts','ts');bind('e_bend','bend',Number);bind('e_w','w',Number);bind('e_color','color');bind('e_dash','dash');bind('e_arrow','arrow');
+  document.getElementById('e_rev').onclick=()=>{E.forEach(q=>{[q.from,q.to]=[q.to,q.from];[q.fs,q.ts]=[q.ts,q.fs]});push();refresh()};document.getElementById('e_del').onclick=()=>{const I=new Set(E.map(q=>q.id));S.edges=S.edges.filter(x=>!I.has(x.id));selE=null;selEs.clear();push();refresh()};return}
+ if(sel.size>=1){const T=S.nodes.filter(q=>sel.has(q.id)),n=T[0],one=T.length===1,isImg=n.type==='img';
+  let h=`<h4>${one?(isImg?'Image box':n.type==='text'?'Text box':'Group frame'):T.length+' boxes selected (changes apply to all)'}</h4>`;
+  h+=sstyle(n.type==='group'?'Frame title':n.type==='text'?'Text':'Title','t',T,one?F(n.type==='group'?'Text':'Text',`<textarea id="n_title" rows="3">${esc(n.title)}</textarea>`):'');
+  if(isImg){h+=sstyle('Result line','r',T,one?F('Text',`<textarea id="n_res" rows="2">${esc(n.res)}</textarea>`):'');
+   h+=sstyle('Paper reference tag','f',T,one?F('Text',`<input type="text" id="n_ref" value="${esc(n.ref||'')}">`):'');
+   const b=box(n);h+=`<details open><summary>Picture</summary><div class="row" style="margin-top:6px"><span>W</span><input type="number" id="n_pw" value="${Math.round(n.w-6)}" style="width:64px"><span>H</span><input type="number" id="n_ph" value="${Math.round(b.ih)}" style="width:64px"></div><button id="n_orig">Original shape</button><label class="btn" style="display:inline-block;margin-top:6px">Replace picture<input id="n_up" type="file" accept="image/*" hidden></label>`;
+   if(one)h+=F('Or pick from the library',`<select id="n_img">${Object.keys(IMG).map(k=>`<option ${k===n.img?'selected':''}>${k}</option>`).join('')}</select>`);h+='</details>'}
+  else{const b=box(n);h+=det('Size',`<div class="row" style="margin-top:6px"><span>W</span><input type="number" id="n_bw2" value="${Math.round(n.w)}" style="width:64px"><span>H</span><input type="number" id="n_bh2" value="${Math.round(b.h)}" style="width:64px"></div>`)}
+  h+=`<details open><summary>Box</summary><div class="row" style="margin-top:6px"><span>Border</span><input type="color" id="n_color" value="${n.color}"><span>Fill</span><input type="color" id="n_fill" value="${n.fill&&/^#[0-9a-f]{6}$/i.test(n.fill)?n.fill:'#ffffff'}"></div>
+  <div class="row" style="margin-top:6px"><span>Shape</span><select id="n_shape">${[['rect','rectangle / rounded'],['ellipse','circle / ellipse'],['diamond','diamond'],['hexagon','hexagon'],['parallelogram','parallelogram'],['triangle','triangle'],['pentagon','pentagon'],['octagon','octagon'],['custom','custom polygon (drag points)']].map(([v,l])=>`<option value="${v}" ${(n.shape||'rect')===v?'selected':''}>${l}</option>`).join('')}</select></div>${n.shape==='custom'?`<div class="row" style="margin-top:4px"><button id="n_addpt">+ point</button><button id="n_rmpt">- point</button></div>`:''}
+  <label><input type="checkbox" id="n_nofill" ${n.nofill?'checked':''}> transparent (no fill)</label><label><input type="checkbox" id="n_noline" ${n.noline?'checked':''}> no border</label>
+  <div class="row" style="margin-top:4px"><span>Line width</span><input type="number" id="n_lw" step=".2" min="0" max="10" value="${n.bw||(n.type==='group'?2:1.6)}" style="width:56px"><span>Corner</span><input type="number" id="n_rx" min="0" max="60" value="${n.rx==null?(n.type==='group'?14:9):n.rx}" style="width:56px"></div><label><input type="checkbox" id="n_dash" ${n.dash?'checked':''}> dashed border</label></details>
+  <button id="n_front">Bring to front</button><button id="n_back">Send to back</button><button id="n_dup">Duplicate</button><button id="n_del">Delete</button><p style="color:#777;font-size:11px">Drag any of the 8 square handles to resize from that side or corner (Shift on a corner keeps the picture's shape). Double-click a box to edit its text. Drag a blue dot to connect.</p>`;
+  insp.innerHTML=h;
+  const bind=(id,f)=>{const el=document.getElementById(id);if(!el)return;el.addEventListener('input',()=>{f(el.type==='checkbox'?el.checked:el.value);render()});el.addEventListener('change',()=>push())};
+  bind('n_title',v=>n.title=v);bind('n_res',v=>n.res=v);bind('n_ref',v=>n.ref=v);bind('n_img',v=>{n.img=v});
+  bind('n_color',v=>T.forEach(q=>q.color=v));bind('n_fill',v=>T.forEach(q=>q.fill=v));bind('n_dash',v=>T.forEach(q=>q.dash=v));bind('n_nofill',v=>T.forEach(q=>q.nofill=v));bind('n_noline',v=>T.forEach(q=>q.noline=v));bind('n_lw',v=>T.forEach(q=>q.bw=Number(v)));bind('n_rx',v=>T.forEach(q=>q.rx=Number(v)));
+  bind('n_pw',v=>T.forEach(q=>q.w=Math.max(60,Number(v)+6)));bind('n_ph',v=>T.forEach(q=>q.ih=Math.max(24,Number(v))));bind('n_bw2',v=>T.forEach(q=>q.w=Math.max(60,Number(v))));bind('n_bh2',v=>T.forEach(q=>q.h=Math.max(30,Number(v))));
+  ['t','r','f'].forEach(k=>bindStyle(k,T));
+  const o=document.getElementById('n_orig');if(o)o.onclick=()=>{delete n.ih;push();refresh()};
+  const up=document.getElementById('n_up');if(up)up.onchange=async ev=>{const f=ev.target.files[0];if(!f)return;const o=await fileToImg(f);if(!o)return;const k='u_'+Date.now().toString(36);libAdd(k,o);n.img=k;delete n.ih;buildLib();push();refresh()};
+  const shp=document.getElementById('n_shape');if(shp)shp.onchange=()=>{T.forEach(q=>{q.shape=shp.value;if(shp.value==='custom'&&!q.pts)q.pts=SHP.hexagon.map(z=>z.slice())});push();render();inspector()};
+  const ap=document.getElementById('n_addpt');if(ap)ap.onclick=()=>{T.forEach(q=>{if(q.shape==='custom'){const P=ptsOf(q),a=P[P.length-1],c=P[0];P.push([(a[0]+c[0])/2,(a[1]+c[1])/2])}});push();render()};
+  const rp=document.getElementById('n_rmpt');if(rp)rp.onclick=()=>{T.forEach(q=>{if(q.shape==='custom'&&ptsOf(q).length>3)q.pts.pop()});push();render()};
+  document.getElementById('n_front').onclick=()=>{T.forEach(q=>{if(q.type==='group')q.over=true;else q.under=false});S.nodes=S.nodes.filter(x=>!T.includes(x)).concat(T);push();refresh()};
+  document.getElementById('n_back').onclick=()=>{T.forEach(q=>{if(q.type==='group')q.over=false;else q.under=true});S.nodes=T.concat(S.nodes.filter(x=>!T.includes(x)));push();refresh()};
+  document.getElementById('n_dup').onclick=()=>{sel.clear();T.forEach(q=>{const c=clone(q);c.id='n_'+Date.now()+Math.random().toString(36).slice(2,6);c.x+=30;c.y+=30;S.nodes.push(c);sel.add(c.id)});push();refresh()};
+  document.getElementById('n_del').onclick=()=>{const ids=new Set(T.map(q=>q.id));S.edges=S.edges.filter(e=>!ids.has(e.from)&&!ids.has(e.to));S.nodes=S.nodes.filter(x=>!ids.has(x.id));pruneG();sel.clear();push();refresh()};return}
+ insp.innerHTML=`<h4>Nothing selected</h4><p>Click a box or a line to edit it.</p><p><b>Tips</b></p><ul style="padding-left:16px;margin:0"><li>Drag the 8 square handles to resize a box from any side or corner. Picture width and height are independent; hold Shift on a corner to keep the shape.</li><li>Double-click a box to edit its text. Font, size, colour, bold, italic and alignment are set separately for title, result line and reference tag.</li><li>Drag a <b>group frame</b> and everything inside moves with it (Alt = frame only).</li><li>Drag a <b>blue dot</b> onto another box to connect; click a line to restyle it.</li><li>To make boxes identical: Shift-click several, then use <b>Same width / Same height / Same size</b> (matched to the first box you selected).</li><li>Delete key removes the selection. Ctrl+Z undoes.</li><li>Load all your pictures with <b>Load folder</b> (left panel), then click pictures to place them.</li><li>Mouse wheel scrolls the chart; <b>Ctrl+wheel</b> (or the +/− buttons, bottom right) zooms only the chart. The side panels never change size unless you drag the thin dividers (double-click a divider to hide that panel).</li><li>Auto-saved in this browser; <b>Save layout</b> keeps a file.</li></ul>`;
+}
+function selNodes(){return S.nodes.filter(n=>sel.has(n.id))}
+function aligner(fn){const a=selNodes();if(a.length<2){alert('Select two or more boxes first (Shift-click to add boxes).');return}fn(a);push();refresh()}
+document.getElementById('aR').onclick=()=>aligner(a=>{const m=Math.max(...a.map(n=>box(n).x+box(n).w));a.forEach(n=>n.x=Math.round(m-box(n).w))});
+document.getElementById('aB').onclick=()=>aligner(a=>{const m=Math.max(...a.map(n=>box(n).y+box(n).h));a.forEach(n=>n.y=Math.round(m-box(n).h))});
+const GAP=()=>Math.max(0,Number(document.getElementById('gap').value)||0);
+document.getElementById('rowG').onclick=()=>aligner(a=>{a.sort((p,q)=>p.x-q.x);const y=Math.min(...a.map(n=>n.y)),g=GAP();let x=a[0].x;a.forEach(n=>{n.x=Math.round(x);n.y=y;x+=box(n).w+g})});
+document.getElementById('colG').onclick=()=>aligner(a=>{a.sort((p,q)=>p.y-q.y);const x=Math.min(...a.map(n=>n.x)),g=GAP();let y=a[0].y;a.forEach(n=>{n.y=Math.round(y);n.x=x;y+=box(n).h+g})});
+document.getElementById('gridG').onclick=()=>aligner(a=>{const c=Math.max(1,Number(document.getElementById('gcols').value)||1),g=GAP();a.sort((p,q)=>(Math.abs(p.y-q.y)>40?p.y-q.y:p.x-q.x));const x0=Math.min(...a.map(n=>n.x)),y0=Math.min(...a.map(n=>n.y)),cw=Math.max(...a.map(n=>box(n).w)),ch=Math.max(...a.map(n=>box(n).h));a.forEach((n,i)=>{n.x=Math.round(x0+(i%c)*(cw+g));n.y=Math.round(y0+Math.floor(i/c)*(ch+g))})});
+document.getElementById('aL').onclick=()=>aligner(a=>{const m=Math.min(...a.map(n=>n.x));a.forEach(n=>n.x=m)});
+document.getElementById('aT').onclick=()=>aligner(a=>{const m=Math.min(...a.map(n=>n.y));a.forEach(n=>n.y=m)});
+document.getElementById('aCH').onclick=()=>aligner(a=>{const c=a.reduce((s,n)=>s+box(n).x+box(n).w/2,0)/a.length;a.forEach(n=>n.x=Math.round(c-box(n).w/2))});
+document.getElementById('aCV').onclick=()=>aligner(a=>{const c=a.reduce((s,n)=>s+box(n).y+box(n).h/2,0)/a.length;a.forEach(n=>n.y=Math.round(c-box(n).h/2))});
+document.getElementById('dH').onclick=()=>aligner(a=>{a.sort((p,q)=>p.x-q.x);const f=a[0],l=a[a.length-1],tot=a.reduce((s,n)=>s+box(n).w,0),gap=(l.x+box(l).w-f.x-tot)/(a.length-1);let x=f.x;a.forEach(n=>{n.x=Math.round(x);x+=box(n).w+gap})});
+document.getElementById('dV').onclick=()=>aligner(a=>{a.sort((p,q)=>p.y-q.y);const f=a[0],l=a[a.length-1],tot=a.reduce((s,n)=>s+box(n).h,0),gap=(l.y+box(l).h-f.y-tot)/(a.length-1);let y=f.y;a.forEach(n=>{n.y=Math.round(y);y+=box(n).h+gap})});
+let tt=null;function toast(m,err){const e=document.getElementById('toast');e.textContent=m;e.className=err?'err':'';e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',3500)}
+function matchTo(fw,fh){const a=selNodes();if(a.length<2){toast('Select two or more boxes first: click one, then Shift-click the others.',true);return}
+ const ref=S.nodes.find(n=>n.id===[...sel][0]),rb=box(ref);
+ a.forEach(n=>{if(n===ref)return;if(fw)n.w=ref.w;if(fh){const b=box(n);if(n.type==='img'){n.ih=Math.max(30,Math.round(rb.h-(b.h-b.ih)))}else n.h=Math.round(rb.h)}});push();refresh();toast('Matched '+(a.length-1)+' box'+(a.length>2?'es':'')+' to the reference ('+(fw&&fh?'width and height':fw?'width':'height')+').')}
+document.getElementById('bAll').onclick=()=>{sel.clear();S.nodes.forEach(n=>sel.add(n.id));refresh()};
+document.getElementById('mW').onclick=()=>matchTo(true,false);document.getElementById('mH').onclick=()=>matchTo(false,true);document.getElementById('mS').onclick=()=>matchTo(true,true);
+document.getElementById('bUndo').onclick=undo;document.getElementById('bRedo').onclick=redo;
+document.getElementById('bGrpSel').onclick=doGroup;document.getElementById('bUngrpSel').onclick=doUngroup;document.addEventListener('keydown',ev=>{if(/INPUT|TEXTAREA|SELECT/.test(ev.target.tagName))return;if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='g'){ev.preventDefault();ev.shiftKey?doUngroup():doGroup()}});document.getElementById('eAll').onclick=()=>pickE(()=>true);document.getElementById('eOut').onclick=()=>arrowsOf('out');document.getElementById('eIn').onclick=()=>arrowsOf('in');document.getElementById('eBoth').onclick=()=>arrowsOf('both');document.getElementById('eSame').onclick=()=>pickSame(document.getElementById('eSameK').value);
+
+document.getElementById('bLegend').onclick=addLegend;document.getElementById('showRef').onchange=render;document.getElementById('chk').onchange=render;
+document.querySelectorAll('.bShape').forEach(bt=>bt.onclick=()=>{const sh=bt.dataset.shape,cl=bt.dataset.clear;if(sh==='custom'){startPoly();return}const sq=['ellipse','diamond','hexagon','octagon','pentagon','triangle','custom'].includes(sh);const n={id:'n_'+Date.now(),type:'text',x:200,y:200,w:sq?200:260,h:sq?150:0,title:cl?'Transparent box':'New '+(sh==='ellipse'?'circle':sh==='custom'?'polygon':sh),color:GRY,fill:'#fff',fs:12,shape:sh,nofill:!!cl,st:{t:{al:'middle'}}};const c=w2({clientX:svg.getBoundingClientRect().left+300,clientY:svg.getBoundingClientRect().top+200});n.x=snap(c.x);n.y=snap(c.y);S.nodes.push(n);sel.clear();sel.add(n.id);push();refresh()});
+document.getElementById('bText').onclick=()=>{const n={id:'n_'+Date.now(),type:'text',x:200,y:200,w:260,title:'New text',color:GRY,fill:'#fff',fs:12};const c=w2({clientX:svg.getBoundingClientRect().left+300,clientY:svg.getBoundingClientRect().top+200});n.x=snap(c.x);n.y=snap(c.y);S.nodes.push(n);sel.clear();sel.add(n.id);push();refresh()};
+document.getElementById('bGroup').onclick=()=>{const c=w2({clientX:svg.getBoundingClientRect().left+200,clientY:svg.getBoundingClientRect().top+150});const n={id:'g_'+Date.now(),type:'group',x:snap(c.x),y:snap(c.y),w:500,h:300,title:'New group',color:GD,fill:'#F4F8F2'};S.nodes.unshift(n);sel.clear();sel.add(n.id);push();refresh()};
+let LIB={};
+const idb={db:null,open(){return new Promise(r=>{try{const q=indexedDB.open('flowEditorLib',1);q.onupgradeneeded=()=>q.result.createObjectStore('lib');q.onsuccess=()=>{idb.db=q.result;r(true)};q.onerror=()=>r(false)}catch(e){r(false)}})},
+ put(k,v){return new Promise(r=>{if(!idb.db)return r();try{const tx=idb.db.transaction('lib','readwrite');tx.objectStore('lib').put(v,k);tx.oncomplete=r;tx.onerror=r}catch(e){r()}})},
+ del(k){return new Promise(r=>{if(!idb.db)return r();try{const tx=idb.db.transaction('lib','readwrite');tx.objectStore('lib').delete(k);tx.oncomplete=r;tx.onerror=r}catch(e){r()}})},
+ clear(){return new Promise(r=>{if(!idb.db)return r();try{const tx=idb.db.transaction('lib','readwrite');tx.objectStore('lib').clear();tx.oncomplete=r;tx.onerror=r}catch(e){r()}})},
+ all(){return new Promise(r=>{const out={};if(!idb.db)return r(out);try{const q=idb.db.transaction('lib').objectStore('lib').openCursor();q.onsuccess=()=>{const c=q.result;if(c){out[c.key]=c.value;c.continue()}else r(out)};q.onerror=()=>r(out)}catch(e){r(out)}})}};
+function libAdd(k,o){IMG[k]=o;LIB[k]=o;idb.put(k,o)}
+function isImgFile(f){return (f.type||'').startsWith('image/')||/\.(png|jpe?g|gif|webp|svg|bmp)$/i.test(f.name)}
+function fileToImg(f){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=1800,s=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*s));c.height=Math.max(1,Math.round(im.height*s));c.getContext('2d').drawImage(im,0,0,c.width,c.height);const png=/png|gif|svg|webp/.test(f.type)||/\.(png|gif|svg|webp)$/i.test(f.name);res({src:c.toDataURL(png?'image/png':'image/jpeg',.92),r:c.height/c.width,name:f.name.replace(/\.[^.]+$/,'')})};im.onerror=()=>res(null);im.src=r.result};r.onerror=()=>res(null);r.readAsDataURL(f)})}
+function addImg(key,x,y,batch){const o=IMG[key]||{};let c;if(x==null){const r=svg.getBoundingClientRect();c=w2({clientX:r.left+r.width/2-100,clientY:r.top+r.height/2-120})}else c={x,y};
+ const n={id:'n_'+Date.now()+Math.random().toString(36).slice(2,6),type:'img',img:key,x:snap(c.x),y:snap(c.y),w:200,title:o.name||key,res:'',color:GD,fill:'#fff',fs:12,ref:''};S.nodes.push(n);if(!batch){sel.clear();sel.add(n.id);push();refresh()}return n}
+async function addFiles(files,place,at){const L=[...files].filter(isImgFile).sort((a,b)=>(a.webkitRelativePath||a.name).localeCompare(b.webkitRelativePath||b.name,undefined,{numeric:true}));
+ if(!L.length){alert('No image files found.');return}
+ const keys=[],st=document.getElementById('libN');let i=0,upd=0;
+ for(const f of L){i++;st.textContent=`loading ${i}/${L.length}…`;const P0=(f.webkitRelativePath||f.name),sig=f.size+'_'+f.lastModified,k0='f_'+P0+'_'+sig;if(LIB[k0]&&LIB[k0].sig===sig){keys.push(k0);continue}const old=Object.keys(LIB).find(q=>LIB[q]&&LIB[q].sig&&q.startsWith('f_'+P0+'_')&&/_\d+_\d+$/.test(q)&&q.slice(0,q.length)!==k0&&q.replace(/_\d+_\d+$/,'')==='f_'+P0);const o=await fileToImg(f);if(!o)continue;if(f.webkitRelativePath)o.name=f.webkitRelativePath.replace(/\.[^.]+$/,'');o.sig=sig;if(old){libAdd(old,o);keys.push(old);upd++}else{libAdd(k0,o);keys.push(k0)}if(i%6===0)buildLib()}
+ buildLib();if(upd)render();
+ if(place&&keys.length){const r=svg.getBoundingClientRect(),c=at||w2({clientX:r.left+60,clientY:r.top+60});sel.clear();keys.forEach((k,j)=>{const n=addImg(k,c.x+(j%4)*230,c.y+Math.floor(j/4)*270,true);sel.add(n.id)});push();refresh()}}
+function buildLib(){const q=(document.getElementById('libQ').value||'').toLowerCase(),box=document.getElementById('libItems');box.innerHTML='';
+ Object.keys(LIB).filter(k=>(LIB[k].name||k).toLowerCase().includes(q)).forEach(k=>{const d=document.createElement('div');d.className='li';d.innerHTML=`<img src="${LIB[k].src}" title="Click to add to the chart"><span>${esc(LIB[k].name||k)}</span><div class="x" title="Remove from the library (charts already using it keep it)">×</div>`;
+  d.querySelector('img').onclick=()=>addImg(k);d.querySelector('.x').onclick=()=>{delete LIB[k];idb.del(k);buildLib()};box.appendChild(d)});
+ document.getElementById('libN').textContent='('+Object.keys(LIB).length+')'}
+document.getElementById('libQ').oninput=buildLib;
+document.getElementById('fFolder').onchange=ev=>{addFiles(ev.target.files,false);ev.target.value=''};
+document.getElementById('fFiles').onchange=ev=>{addFiles(ev.target.files,false);ev.target.value=''};
+document.getElementById('fImg').onchange=ev=>{addFiles(ev.target.files,true);ev.target.value=''};
+window.addEventListener('dragover',e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes('Files'))e.preventDefault()});
+window.addEventListener('drop',e=>{if(!e.dataTransfer||!e.dataTransfer.files.length)return;e.preventDefault();const onCv=svg.contains(e.target)||e.target===svg;addFiles(e.dataTransfer.files,onCv||true,onCv?w2(e):null)});
+function ensureUsedInLib(){S.nodes.forEach(n=>{if(n.type==='img'&&IMG[n.img]&&!LIB[n.img])LIB[n.img]=Object.assign({name:n.img},IMG[n.img])})}
+idb.open().then(async()=>{const all=await idb.all();Object.entries(all).forEach(([k,o])=>{IMG[k]=o;LIB[k]=o});
+ if(S.userImg){Object.entries(S.userImg).forEach(([k,o])=>libAdd(k,Object.assign({name:k},o)));delete S.userImg}
+ ensureUsedInLib();buildLib();saveState();render();inspector()});
+buildLib();
+// ---- watched folder: new images appear in the library automatically (File System Access API)
+const WS=document.getElementById('watchSt'),WB=document.getElementById('bWatch');let wDir=null,wTimer=null,wBusy=false;
+const hdb={open(){return new Promise(r=>{try{const q=indexedDB.open('flowEditorDir',1);q.onupgradeneeded=()=>q.result.createObjectStore('h');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}})},
+ async get(){const d=await this.open();if(!d)return null;return new Promise(r=>{const q=d.transaction('h').objectStore('h').get('dir');q.onsuccess=()=>r(q.result||null);q.onerror=()=>r(null)})},
+ async set(v){const d=await this.open();if(!d)return;return new Promise(r=>{const tx=d.transaction('h','readwrite');tx.objectStore('h').put(v,'dir');tx.oncomplete=r;tx.onerror=r})}};
+async function scanDir(dir,path,out){for await(const [name,h] of dir.entries()){if(h.kind==='directory')await scanDir(h,path+name+'/',out);else if(/\.(png|jpe?g|gif|webp|svg|bmp)$/i.test(name))out.push([path+name,h])}}
+async function watchScan(){if(!wDir||wBusy)return;wBusy=true;try{const L=[];await scanDir(wDir,'',L);let added=0;
+ for(const [p,h] of L){const f=await h.getFile(),k='w_'+p;if(LIB[k]&&LIB[k].mt===f.lastModified)continue;const o=await fileToImg(f);if(!o)continue;o.mt=f.lastModified;o.name=p.replace(/\.[^.]+$/,'');libAdd(k,o);added++;if(added%5===0)buildLib()}
+ if(added)buildLib();WS.textContent='Watching “'+wDir.name+'” · '+L.length+' images · checked '+new Date().toLocaleTimeString()+(added?' · +'+added+' new':'')}catch(e){WS.textContent='Folder not readable: '+e.message;clearInterval(wTimer)}wBusy=false}
+function watchStart(){WS.textContent='Starting…';clearInterval(wTimer);WB.textContent='Change watched folder';WB.onclick=pickWatch;watchScan();wTimer=setInterval(()=>{if(!document.hidden)watchScan()},3000)}
+async function pickWatch(){if(!window.showDirectoryPicker){WS.textContent='Auto-watch needs Chrome, Edge, Brave or Opera in a normal window. Use Load folder here (it only adds new pictures).';toast('Auto-watch is not available in this window. Use Load folder.',true);return}
+ try{if(wDir&&!confirm('Watch a different folder?'))return;wDir=await showDirectoryPicker({mode:'read'});await hdb.set(wDir);watchStart()}catch(e){if(e&&e.name!=='AbortError')WS.textContent='Could not open the folder: '+(e.message||e)}}
+WB.onclick=pickWatch;
+(async()=>{if(!window.showDirectoryPicker){WB.style.opacity=.5;WS.textContent='Auto-watch is not available in this window. Open the editor in Chrome or Edge (a normal browser window). Until then use Load folder: it only adds pictures that are new.';return}const h=await hdb.get();if(!h)return;wDir=h;
+ if(await h.queryPermission({mode:'read'})==='granted')watchStart();else{WB.textContent='Reconnect "'+h.name+'" (1 click)';WB.onclick=async()=>{if(await h.requestPermission({mode:'read'})==='granted')watchStart()}}})();
+function bounds(){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;S.nodes.forEach(n=>{const b=box(n);x0=Math.min(x0,b.x);y0=Math.min(y0,b.y);x1=Math.max(x1,b.x+b.w);y1=Math.max(y1,b.y+b.h)});return {x0,y0,x1,y1}}
+function fit(){if(!S.nodes.length)return;const b=bounds(),r=svg.getBoundingClientRect(),k=Math.min((r.width-40)/(b.x1-b.x0),(r.height-40)/(b.y1-b.y0));S.view.k=k;S.view.x=20-b.x0*k+(r.width-40-(b.x1-b.x0)*k)/2;S.view.y=20-b.y0*k;render()}
+document.getElementById('bFit').onclick=fit;
+function download(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+document.getElementById('bSave').onclick=()=>{const c=clone(S);delete c.userImg;c.images={};S.nodes.forEach(n=>{if(n.type==='img'&&IMG[n.img])c.images[n.img]=IMG[n.img]});download('flow_layout.json',new Blob([JSON.stringify(c)],{type:'application/json'}))};
+document.getElementById('fLoad').onchange=ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const s=JSON.parse(r.result);push();if(s.images){Object.entries(s.images).forEach(([k,o])=>libAdd(k,o));delete s.images}if(s.userImg){Object.entries(s.userImg).forEach(([k,o])=>libAdd(k,Object.assign({name:k},o)));delete s.userImg}S=s;ensureUsedInLib();buildLib();sel.clear();selE=null;selEs.clear();refresh();fit()}catch(e){alert('Could not read that file')}};r.readAsText(f);ev.target.value=''};
+document.getElementById('bNew').onclick=()=>{if(confirm('Clear the chart and start blank? Your image library stays. (Undo brings the chart back.)')){push();S={nodes:[],edges:[],view:{x:60,y:60,k:1},seq:0};sel.clear();selE=null;selEs.clear();refresh()}};
+document.getElementById('bExample').onclick=()=>{if(confirm('Replace the chart with the small example? (Undo brings your chart back.)')){push();S=startState();EXKEYS.forEach(k=>{if(!LIB[k])LIB[k]=Object.assign({name:k},IMG[k])});buildLib();sel.clear();selE=null;selEs.clear();refresh();fit()}};
+document.getElementById('bClearLib').onclick=()=>{if(confirm('Remove every picture from the library? Pictures already placed on the chart stay on it.')){LIB={};idb.clear();ensureUsedInLib();buildLib()}};
+function exportSvg(){const b=bounds(),m=30,W=b.x1-b.x0+2*m,H=b.y1-b.y0+2*m;const world=svg.querySelector('#world').cloneNode(true);world.setAttribute('transform',`translate(${m-b.x0},${m-b.y0})`);
+ world.querySelectorAll('[data-role=handle],[data-role=port]').forEach(e=>e.remove());world.querySelectorAll('rect[stroke="#2a7fff"]').forEach(e=>e.remove());
+ const defs=svg.querySelector('defs').outerHTML;return {W,H,str:`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="100%" height="100%" fill="#fff"/>${defs}${world.outerHTML}</svg>`}}
+document.getElementById('bSvg').onclick=()=>{sel.clear();selE=null;selEs.clear();render();download('flow_chart.svg',new Blob([exportSvg().str],{type:'image/svg+xml'}))};
+document.getElementById('bPng').onclick=()=>{sel.clear();selE=null;selEs.clear();render();const e=exportSvg(),im=new Image(),sc=3;im.onload=()=>{const c=document.createElement('canvas');c.width=e.W*sc;c.height=e.H*sc;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);c.toBlob(b=>download('flow_chart.png',b))};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(e.str)};
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.tp').forEach(p=>p.style.display=p.id===b.dataset.t?'flex':'none')});
+applyPanels();window.addEventListener('resize',render);hist=[];render();inspector();setTimeout(fit,30);
+</script></body></html>

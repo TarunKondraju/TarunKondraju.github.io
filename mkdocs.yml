@@ -89,6 +89,7 @@ nav:
     - "UDAAN": projects/dronemapper.md
     - "Field Crop Mapper": projects/field-crop-mapper.md
     - "GeoLabel Studio": projects/geolabel-studio.md
+    - "Flowchart Editor": projects/flowchart-editor.md
     - "EdgeProcessing": projects/edgeprocessing.md
   - Publications: publications.md
   - News and Activities: news.md
