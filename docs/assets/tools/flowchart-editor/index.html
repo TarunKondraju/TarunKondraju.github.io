@@ -93,19 +93,26 @@ function autoSides(a,b){const dx=(b.x+b.w/2)-(a.x+a.w/2),dy=(b.y+b.h/2)-(a.y+a.h
  if(Math.abs(dx)/((a.w+b.w)/2)>Math.abs(dy)/((a.h+b.h)/2))return dx>0?['right','left']:['left','right'];return dy>0?['bottom','top']:['top','bottom']}
 function gbox(g){const m=S.nodes.filter(q=>q.gid===g);if(!m.length)return null;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;m.forEach(q=>{const b=box(q);x0=Math.min(x0,b.x);y0=Math.min(y0,b.y);x1=Math.max(x1,b.x+b.w);y1=Math.max(y1,b.y+b.h)});return {x:x0-6,y:y0-6,w:x1-x0+12,h:y1-y0+12}}
 function endRef(id){if(String(id).startsWith('G:')){const b=gbox(id.slice(2));return b?{n:null,b}:null}const n=S.nodes.find(q=>q.id===id);return n?{n,b:box(n)}:null}
+function polyD(pts,r){const f=n=>Math.round(n*100)/100;if(!r||pts.length<3)return 'M'+pts.map(t=>f(t[0])+','+f(t[1])).join('L');let d='M'+f(pts[0][0])+','+f(pts[0][1]);
+ for(let i=1;i<pts.length-1;i++){const a=pts[i-1],b=pts[i],c=pts[i+1],l1=Math.hypot(b[0]-a[0],b[1]-a[1]),l2=Math.hypot(c[0]-b[0],c[1]-b[1]);
+  if(l1<.5||l2<.5){d+='L'+f(b[0])+','+f(b[1]);continue}const k=Math.min(r,l1/2,l2/2),s1=[b[0]+(a[0]-b[0])*k/l1,b[1]+(a[1]-b[1])*k/l1],e1=[b[0]+(c[0]-b[0])*k/l2,b[1]+(c[1]-b[1])*k/l2];
+  d+='L'+f(s1[0])+','+f(s1[1])+'Q'+f(b[0])+','+f(b[1])+' '+f(e1[0])+','+f(e1[1])}
+ return d+'L'+f(pts[pts.length-1][0])+','+f(pts[pts.length-1][1])}
 function edgeGeom(ed){
  const A=endRef(ed.from),B=endRef(ed.to);if(!A||!B)return null;
  const a=A.b,b=B.b,au=autoSides(a,b);const p=side(a,ed.fs==='auto'?au[0]:ed.fs,A.n),q=side(b,ed.ts==='auto'?au[1]:ed.ts,B.n);
- let d,mid;
+ let d,mid,pts=null;
+ if(ed.route==='free'&&!ed.wp){const t=ed.route;ed.route='elbow';const g0=edgeGeom(ed);ed.route=t;ed.wp=g0?g0.pts.slice(1,-1).map(a=>({x:Math.round(a[0]),y:Math.round(a[1])})):[]}
  if(ed.route==='straight'){d=`M${p.x},${p.y}L${q.x},${q.y}`;mid={x:(p.x+q.x)/2,y:(p.y+q.y)/2}}
  else if(ed.route==='curve'){const L=Math.hypot(q.x-p.x,q.y-p.y),k=Math.max(40,L*.4)+ (ed.bend||0);const c1={x:p.x+p.nx*k,y:p.y+p.ny*k},c2={x:q.x+q.nx*k,y:q.y+q.ny*k};
   d=`M${p.x},${p.y}C${c1.x},${c1.y} ${c2.x},${c2.y} ${q.x},${q.y}`;mid={x:(p.x+3*c1.x+3*c2.x+q.x)/8,y:(p.y+3*c1.y+3*c2.y+q.y)/8}}
- else{const bend=ed.bend||0;let pts;const ph=p.nx!==0,qh=q.nx!==0;
+ else if(ed.route==='free'){pts=[[p.x,p.y],...(ed.wp||[]).map(w=>[w.x,w.y]),[q.x,q.y]];d=polyD(pts,ed.rad||0);let bi=0,bl=-1;for(let i=0;i<pts.length-1;i++){const l=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]);if(l>bl){bl=l;bi=i}}mid={x:(pts[bi][0]+pts[bi+1][0])/2,y:(pts[bi][1]+pts[bi+1][1])/2}}
+ else{const bend=ed.bend||0;const ph=p.nx!==0,qh=q.nx!==0;
   if(ph&&qh){const mx=(p.x+q.x)/2+bend;pts=[[p.x,p.y],[mx,p.y],[mx,q.y],[q.x,q.y]]}
   else if(!ph&&!qh){const my=(p.y+q.y)/2+bend;pts=[[p.x,p.y],[p.x,my],[q.x,my],[q.x,q.y]]}
   else if(ph&&!qh)pts=[[p.x,p.y],[q.x,p.y],[q.x,q.y]];else pts=[[p.x,p.y],[p.x,q.y],[q.x,q.y]];
-  d='M'+pts.map(t=>t.join(',')).join('L');const m=pts[Math.floor(pts.length/2)],m0=pts[Math.floor(pts.length/2)-1];mid={x:(m[0]+m0[0])/2,y:(m[1]+m0[1])/2};if(pts.length===3)mid={x:pts[1][0],y:pts[1][1]}}
- return {d,mid,p,q};
+  d=polyD(pts,ed.rad||0);const m=pts[Math.floor(pts.length/2)],m0=pts[Math.floor(pts.length/2)-1];mid={x:(m[0]+m0[0])/2,y:(m[1]+m0[1])/2};if(pts.length===3)mid={x:pts[1][0],y:pts[1][1]}}
+ return {d,mid,p,q,pts};
 }
 function ax(al,b,pad){return al==='start'?b.x+pad:al==='end'?b.x+b.w-pad:b.x+b.w/2}
 function ta(al){return al==='start'?'start':al==='end'?'end':'middle'}
@@ -126,15 +133,20 @@ function polyClick(ev){const p=w2(ev),k=S.view.k,q={x:snap(p.x),y:snap(p.y)},P=p
  const l=P[P.length-1];if(l&&Math.hypot(q.x-l.x,q.y-l.y)<5/k){if(P.length>=3)endPoly(true);return}
  P.push(q);render()}
 document.addEventListener('keydown',ev=>{if(!poly)return;if(ev.key==='Enter'){ev.preventDefault();endPoly(poly.pts.length>=3)}else if(ev.key==='Escape'){ev.preventDefault();endPoly(false)}},true);
+const HEADS=['none','arrow','open','stealth','diamond','oval'],HP={arrow:'M0,0L10,5L0,10z',stealth:'M0,0L10,5L0,10L3.5,5z',diamond:'M0,5L5,0.5L10,5L5,9.5z',oval:'M1,5a4,4 0 1,0 8,0a4,4 0 1,0 -8,0z'},HX={arrow:'m',open:'mo',stealth:'ms',diamond:'md',oval:'mc'};
+function mkDefs(c){const i=c.slice(1),b=(k,x)=>`<marker id="${HX[k]}${i}" viewBox="0 0 10 10" refX="${x}" refY="5" markerWidth="${k==='arrow'?9:12}" markerHeight="${k==='arrow'?9:12}" markerUnits="userSpaceOnUse" orient="auto-start-reverse">`;let s='';
+ ['arrow','stealth','diamond'].forEach(k=>{s+=b(k,9)+`<path d="${HP[k]}" fill="${c}"/></marker>`});s+=b('oval',5)+`<path d="${HP.oval}" fill="${c}"/></marker>`;s+=b('open',9)+`<path d="M1,1L9,5L1,9" fill="none" stroke="${c}" stroke-width="1.7"/></marker>`;return s}
+function headOf(ed){return !ed.arrow?'none':(ed.ah&&ed.ah!=='none'?ed.ah:'arrow')}
+function headAttr(ed){const e=headOf(ed),t=ed.at&&ed.at!=='none'?ed.at:'none',i=ed.color.slice(1);return (e!=='none'?`marker-end="url(#${HX[e]}${i})" `:'')+(t!=='none'?`marker-start="url(#${HX[t]}${i})"`:'')}
 function render(){
- const cols=new Set(S.edges.map(e=>e.color));let defs='';cols.forEach(c=>{defs+=`<marker id="m${c.slice(1)}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="${c}"/></marker>`});
+ const cols=new Set(S.edges.map(e=>e.color));let defs='';cols.forEach(c=>{defs+=mkDefs(c)});
  defs+=`<marker id="mtmp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2a7fff"/></marker>`;
  let h=`<defs>${defs}</defs>${document.getElementById('chk').checked?`<defs><pattern id="chkp" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="translate(${S.view.x} ${S.view.y}) scale(${S.view.k})"><path d="M0 0H20M0 0V20" fill="none" stroke="#e2e5e8" stroke-width="1.5"/></pattern></defs><rect width="100%" height="100%" fill="url(#chkp)" pointer-events="none" style="pointer-events:none;user-select:none" id="gridbg"/>`:''}<g id="world" transform="translate(${S.view.x},${S.view.y}) scale(${S.view.k})">`;
  function dG(n){const b=box(n),on=sel.has(n.id),s=st(n,'t');
   h+=`<g data-id="${n.id}" data-role="node">${outline(n,b,n.rx==null?14:n.rx,n.bw||2,n.fill)}<text x="${ax(s.al,b,14)}" y="${b.y+8+s.fs}" text-anchor="${ta(s.al)}" ${sty(s)}>${esc(n.title)}</text>${on?`<rect x="${b.x-4}" y="${b.y-4}" width="${b.w+8}" height="${b.h+8}" rx="16" fill="none" stroke="#2a7fff" stroke-width="2" stroke-dasharray="6 4"/>`:''}</g>`;}
  S.nodes.filter(n=>n.type!=='group'&&n.under).forEach(dN);S.nodes.filter(n=>n.type==='group'&&!n.over).forEach(dG);
  S.edges.forEach(ed=>{const g=edgeGeom(ed);if(!g)return;const on=selEs.has(ed.id)||selE===ed.id;
-  h+=`<g data-id="${ed.id}" data-role="edge"><path d="${g.d}" fill="none" stroke="transparent" stroke-width="16" style="cursor:pointer"/><path d="${g.d}" fill="none" stroke="${on?'#2a7fff':ed.color}" stroke-width="${on?ed.w+1.5:ed.w}" ${ed.dash?'stroke-dasharray="7 5"':''} ${ed.arrow?`marker-end="url(#m${ed.color.slice(1)})"`:''}/>`;
+  h+=`<g data-id="${ed.id}" data-role="edge"><path d="${g.d}" fill="none" stroke="transparent" stroke-width="16" style="cursor:pointer"/><path d="${g.d}" fill="none" stroke="${on?'#2a7fff':ed.color}" stroke-width="${on?ed.w+1.5:ed.w}" ${ed.dash?'stroke-dasharray="7 5"':''} ${headAttr(ed)}/>`;
   if(ed.label)h+=`<text x="${g.mid.x}" y="${g.mid.y-4}" text-anchor="middle" font-family='${FF.tnr}' font-size="${ed.lfs||12}" font-style="italic" fill="${ed.lc||'#333'}" stroke="#fff" stroke-width="4" paint-order="stroke">${esc(ed.label)}</text>`;
   h+=`</g>`});
  function dN(n){const b=box(n),on=sel.has(n.id),ts=st(n,'t');
@@ -157,7 +169,9 @@ function render(){
  S.nodes.filter(n=>n.shape==='custom'&&sel.has(n.id)).forEach(n=>{const b=box(n),k=S.view.k;ptsOf(n).forEach((q,i)=>{h+=`<circle data-role="vtx" data-id="${n.id}" data-i="${i}" cx="${b.x+q[0]*b.w}" cy="${b.y+q[1]*b.h}" r="${6/k}" fill="#fff" stroke="#e8590c" stroke-width="${2.4/k}" style="cursor:grab"/>`})});
  if(selE){const ed=S.edges.find(e=>e.id===selE),g=ed&&edgeGeom(ed);if(g){const k=S.view.k,rr=8/k;
   [['from',g.p],['to',g.q]].forEach(([w,pt])=>{h+=`<circle data-role="ehandle" data-end="${w}" cx="${pt.x}" cy="${pt.y}" r="${rr}" fill="#fff" stroke="#2a7fff" stroke-width="${3/k}" style="cursor:grab"/>`});
-  if(ed.route!=='straight')h+=`<rect data-role="ebend" x="${g.mid.x-6/k}" y="${g.mid.y-6/k}" width="${12/k}" height="${12/k}" rx="${2/k}" fill="#2a7fff" stroke="#fff" stroke-width="${1.5/k}" style="cursor:move"/>`}}
+  if(ed.route==='free'&&g.pts){const P=g.pts;for(let i=0;i<P.length-1;i++){h+=`<circle data-role="wpadd" data-i="${i}" cx="${(P[i][0]+P[i+1][0])/2}" cy="${(P[i][1]+P[i+1][1])/2}" r="${5/k}" fill="#fff" stroke="#2a7fff" stroke-width="${1.5/k}" opacity=".8" style="cursor:copy"/>`}
+   (ed.wp||[]).forEach((w,i)=>{h+=`<circle data-role="wp" data-i="${i}" cx="${w.x}" cy="${w.y}" r="${7/k}" fill="#F0A020" stroke="#fff" stroke-width="${2/k}" style="cursor:move"/>`})}
+  else if(ed.route!=='straight')h+=`<rect data-role="ebend" x="${g.mid.x-6/k}" y="${g.mid.y-6/k}" width="${12/k}" height="${12/k}" rx="${2/k}" fill="#2a7fff" stroke="#fff" stroke-width="${1.5/k}" style="cursor:move"/>`}}
  if(drag&&drag.mode==='marq'){const k=S.view.k;if(drag.kind==='box'){h+=`<rect x="${Math.min(drag.x0,drag.x1)}" y="${Math.min(drag.y0,drag.y1)}" width="${Math.abs(drag.x1-drag.x0)}" height="${Math.abs(drag.y1-drag.y0)}" fill="rgba(42,127,255,.10)" stroke="#2a7fff" stroke-width="${1.5/k}" stroke-dasharray="${6/k} ${4/k}" pointer-events="none"/>`}else{h+=`<polygon points="${drag.pts.map(q=>q.x+','+q.y).join(' ')}" fill="rgba(42,127,255,.10)" stroke="#2a7fff" stroke-width="${1.5/k}" stroke-dasharray="${6/k} ${4/k}" pointer-events="none"/>`}}
  if(drag&&drag.mode==='ehandle'){const k=S.view.k;h+=`<line x1="${drag.fixed.x}" y1="${drag.fixed.y}" x2="${drag.x1}" y2="${drag.y1}" stroke="#F0A020" stroke-width="${2.4}" stroke-dasharray="5 4" pointer-events="none"/>`;if(drag.tgt){const b=box(drag.tgt),s=side(b,drag.side);h+=`<rect x="${b.x-3}" y="${b.y-3}" width="${b.w+6}" height="${b.h+6}" rx="10" fill="rgba(240,160,32,.12)" stroke="#F0A020" stroke-width="2.5" pointer-events="none"/><circle cx="${s.x}" cy="${s.y}" r="${7/k}" fill="#F0A020" stroke="#fff" stroke-width="${2/k}" pointer-events="none"/>`}}
  if(connectDrag)h+=`<line x1="${connectDrag.x0}" y1="${connectDrag.y0}" x2="${connectDrag.x1}" y2="${connectDrag.y1}" stroke="#2a7fff" stroke-width="2.4" stroke-dasharray="5 4" marker-end="url(#mtmp)"/>`;
@@ -201,8 +215,11 @@ function nodeMenu(){const T=selNodes(),multi=T.length>1,hasG=T.some(n=>n.gid);re
 function edgeMenu(){const E=EA(),many=E.length>1;return [
  {t:many?E.length+' arrows selected':'Arrow',dis:true},{sep:1},
  {t:'Reverse direction',f:()=>{E.forEach(e=>{[e.from,e.to]=[e.to,e.from];[e.fs,e.ts]=[e.ts,e.fs]});push();refresh()}},
- {t:'Routing',sub:['elbow','curve','straight'].map(r=>({t:(E.every(e=>e.route===r)?'✓ ':'')+r,f:()=>eSet('route',r)}))},
- {t:(E.every(e=>e.dash)?'✓ ':'')+'Dashed',f:()=>{const all=E.every(e=>e.dash);eSet('dash',!all)}},{t:(E.every(e=>e.arrow)?'✓ ':'')+'Arrow head',f:()=>{const all=E.every(e=>e.arrow);eSet('arrow',!all)}},
+ {t:'Routing',sub:[['elbow','Elbow (one movable bend)'],['free','Free path (drag every corner)'],['curve','Curved'],['straight','Straight']].map(a=>({t:(E.every(e=>e.route===a[0])?'✓ ':'')+a[1],f:()=>eSet('route',a[0])}))},
+ {t:'Rounded corners',sub:[['Sharp',0],['Slight',8],['Round',18],['Very round',32]].map(a=>({t:a[0],f:()=>eSet('rad',a[1])}))},
+ {t:'Arrow head (end)',sub:HEADS.map(h=>({t:(E.every(e=>headOf(e)===h)?'✓ ':'')+h,f:()=>eSet('arrow',e=>{e.ah=h==='none'?e.ah:h;return h!=='none'})}))},
+ {t:'Arrow head (start)',sub:HEADS.map(h=>({t:(E.every(e=>(e.at||'none')===h)?'✓ ':'')+h,f:()=>eSet('at',h)}))},
+ {t:(E.every(e=>e.dash)?'✓ ':'')+'Dashed',f:()=>{const all=E.every(e=>e.dash);eSet('dash',!all)}},
  {t:'Thickness',sub:[['Thin',1.2],['Normal',1.8],['Thick',3],['Extra thick',5]].map(a=>({t:a[0],f:()=>eSet('w',a[1])}))},
  {t:'Colour',sub:[['Grey','#8a8a8a'],['Black','#222222'],['Green','#1B5E20'],['Blue','#2F4F8F'],['Brown','#8A5A2B'],['Red','#B5524A']].map(a=>({t:a[0],f:()=>eSet('color',a[1])}))},{sep:1},
  {t:'Select same type',sub:[['Same colour','color'],['Same solid / dashed','dash'],['Same routing','route'],['Same thickness','w'],['Same in everything','all']].map(a=>({t:a[0],f:()=>pickSame(a[1])}))},{t:'Delete',f:delSel}]}
@@ -270,6 +287,8 @@ svg.addEventListener('pointerdown',ev=>{ev.preventDefault();if(ev.button===2)ret
  const t=ev.target.closest('[data-role]');const role=t&&t.dataset.role,id=t&&t.dataset.id,p=w2(ev);svg.setPointerCapture(ev.pointerId);
  if(role==='vtx'){drag={mode:'vtx',id:t.dataset.id,i:+t.dataset.i,moved:false};return}
  if(role==='ehandle'){const ed=S.edges.find(e=>e.id===selE),g=edgeGeom(ed);drag={mode:'ehandle',end:t.dataset.end,fixed:t.dataset.end==='from'?g.q:g.p,x1:p.x,y1:p.y,tgt:null,side:null};render();return}
+ if(role==='wp'){const ed=S.edges.find(e=>e.id===selE);if(!ed)return;const i=+t.dataset.i;if(ev.altKey){ed.wp.splice(i,1);push();refresh();return}drag={mode:'wp',i,moved:false};return}
+ if(role==='wpadd'){const ed=S.edges.find(e=>e.id===selE);if(!ed)return;const i=+t.dataset.i;ed.wp=ed.wp||[];ed.wp.splice(i,0,{x:Math.round(p.x),y:Math.round(p.y)});drag={mode:'wp',i,moved:true};render();return}
  if(role==='ebend'){const ed=S.edges.find(e=>e.id===selE);drag={mode:'ebend',x:p.x,y:p.y,b0:ed.bend||0,moved:false};return}
  if(role==='port'){connectDrag={from:id,side:t.dataset.side,x0:+t.getAttribute('cx'),y0:+t.getAttribute('cy'),x1:p.x,y1:p.y};drag={mode:'connect'};return}
  if(role==='handle'){const n=S.nodes.find(q=>q.id===id),b=box(n);drag={mode:'resize',id,hd:t.dataset.h,x:p.x,y:p.y,o:{x:n.x,y:n.y,w:n.w,h:b.h,ih:b.ih},moved:false};return}
@@ -293,7 +312,9 @@ svg.addEventListener('pointermove',ev=>{if(poly){const p=w2(ev);poly.cur={x:snap
    if(bx){ax_=dx+bx.d;gx=true}if(by){ay_=dy+by.d;gy=true}
    const nx0=B.x0+ax_,nx1=B.x1+ax_,ny0=B.y0+ay_,ny1=B.y1+ay_;
    if(bx)drag.guides.push({v:true,p:bx.t,a:Math.min(ny0,bx.o.y)-12,b:Math.max(ny1,bx.o.y+bx.o.h)+12});if(by)drag.guides.push({v:false,p:by.t,a:Math.min(nx0,by.o.x)-12,b:Math.max(nx1,by.o.x+by.o.w)+12})}
-  drag.ids.forEach(i=>{const q=S.nodes.find(z=>z.id===i);q.x=gx?drag.orig[i].x+ax_:snap(drag.orig[i].x+ax_);q.y=gy?drag.orig[i].y+ay_:snap(drag.orig[i].y+ay_)});render()}
+  if(!drag.wpo){const ids=new Set(drag.ids);drag.wpo={};S.edges.forEach(e=>{if(e.route==='free'&&e.wp&&ids.has(e.from)&&ids.has(e.to))drag.wpo[e.id]=e.wp.map(w=>({x:w.x,y:w.y}))})}
+  drag.ids.forEach(i=>{const q=S.nodes.find(z=>z.id===i);q.x=gx?drag.orig[i].x+ax_:snap(drag.orig[i].x+ax_);q.y=gy?drag.orig[i].y+ay_:snap(drag.orig[i].y+ay_)});
+  {const q0=S.nodes.find(z=>z.id===drag.ids[0]),mx=q0.x-drag.orig[drag.ids[0]].x,my=q0.y-drag.orig[drag.ids[0]].y;S.edges.forEach(e=>{const o=drag.wpo[e.id];if(o)e.wp=o.map(w=>({x:Math.round(w.x+mx),y:Math.round(w.y+my)}))})}render()}
  else if(drag.mode==='resize'){const n=S.nodes.find(q=>q.id===drag.id),o=drag.o,hd=drag.hd,dx=p.x-drag.x,dy=p.y-drag.y;drag.moved=true;
   const sn=v=>document.getElementById('snap').checked?Math.round(v/10)*10:v,isImg=n.type==='img',MINW=60,MINH=isImg?24:30;
   let L=o.x,R=o.x+o.w,T=o.y,B=o.y+o.h;           // every edge starts where it was; only grabbed edges move
@@ -307,6 +328,9 @@ svg.addEventListener('pointermove',ev=>{if(poly){const p=w2(ev);poly.cur={x:snap
  else if(drag.mode==='connect'){connectDrag.x1=p.x;connectDrag.y1=p.y;render()}
  else if(drag.mode==='vtx'){const n=S.nodes.find(q=>q.id===drag.id);if(n){const b=box(n),P=ptsOf(n);P[drag.i]=[Math.max(0,Math.min(1,(p.x-b.x)/b.w)),Math.max(0,Math.min(1,(p.y-b.y)/b.h))];drag.moved=true;render()}}
  else if(drag.mode==='ehandle'){drag.x1=p.x;drag.y1=p.y;const tg=hit(p,'');drag.tgt=tg;if(tg){const b=box(tg);let best=1e9;['top','right','bottom','left'].forEach(s=>{const q=side(b,s),d=Math.hypot(q.x-p.x,q.y-p.y);if(d<best){best=d;drag.side=s}})}render()}
+ else if(drag.mode==='wp'){const ed=S.edges.find(e=>e.id===selE),g=ed&&edgeGeom(ed);if(!g||!g.pts)return;const P=g.pts,i=drag.i+1,th=8/S.view.k;let x=p.x,y=p.y,ax_=false,ay_=false;
+  [P[i-1],P[i+1]].forEach(o=>{if(!o)return;if(Math.abs(o[0]-x)<th){x=o[0];ax_=true}if(Math.abs(o[1]-y)<th){y=o[1];ay_=true}});if(!ax_)x=snap(x);if(!ay_)y=snap(y);
+  ed.wp[drag.i]={x:Math.round(x),y:Math.round(y)};drag.moved=true;render()}
  else if(drag.mode==='ebend'){const ed=S.edges.find(e=>e.id===selE),g=edgeGeom(ed);if(!g)return;const ph=g.p.nx!==0,qh=g.q.nx!==0,dx=p.x-drag.x,dy=p.y-drag.y;
   if(ed.route==='elbow'){if(ph&&qh)ed.bend=Math.round(drag.b0+dx);else if(!ph&&!qh)ed.bend=Math.round(drag.b0+dy)}else ed.bend=Math.round(drag.b0+(ph?dy:dx));drag.moved=true;render()}
  else if(drag.mode==='marq'){drag.x1=p.x;drag.y1=p.y;if(drag.kind==='lasso')drag.pts.push(p);render()}});
@@ -362,15 +386,18 @@ function inspector(){
   const sd=v=>['auto','top','right','bottom','left'].map(s=>`<option ${s===v?'selected':''}>${s}</option>`).join('');
   insp.innerHTML=`<h4>${E.length>1?E.length+' arrows selected (changes apply to all)':'Connection'}</h4><details open><summary>Label</summary>`+F('Text shown on the line',`<input type="text" id="e_label" value="${esc(e.label)}">`)+
   `<div class="row" style="margin-top:4px"><span>Label size</span><input type="number" id="e_lfs" min="6" max="40" value="${e.lfs||12}" style="width:56px"><span>Colour</span><input type="color" id="e_lc" value="${e.lc||'#333333'}"></div></details><details open><summary>Line</summary>`+
-  F('Routing',`<select id="e_route">${['elbow','curve','straight'].map(s=>`<option ${s===e.route?'selected':''}>${s}</option>`).join('')}</select>`)+
+  F('Routing',`<select id="e_route">${['elbow','free','curve','straight'].map(s=>`<option ${s===e.route?'selected':''}>${s}</option>`).join('')}</select>`)+(E.length===1&&e.route==='free'?'<div class="hint" style="font-size:11px;color:#667;margin:2px 0 6px">Drag the orange dots. Click a white dot on a segment to add a corner. Alt-click an orange dot to delete it. Corners snap in line with their neighbours.</div>':'')+
   F('Leaves the first box from',`<select id="e_fs">${sd(e.fs)}</select>`)+F('Enters the second box at',`<select id="e_ts">${sd(e.ts)}</select>`)+
+  F('Rounded corners',`<input type="range" id="e_rad" min="0" max="40" value="${e.rad||0}">`)+
+  F('Arrow head at the end',`<select id="e_ah">${HEADS.map(s=>`<option ${s===headOf(e)?'selected':''}>${s}</option>`).join('')}</select>`)+F('Arrow head at the start',`<select id="e_at">${HEADS.map(s=>`<option ${s===(e.at||'none')?'selected':''}>${s}</option>`).join('')}</select>`)+
   F('Bend / bulge',`<input type="range" id="e_bend" min="-300" max="300" value="${e.bend||0}">`)+
   F('Thickness',`<input type="range" id="e_w" min="1" max="8" step=".2" value="${e.w}">`)+
   `<div class="row" style="margin-top:6px"><span>Line colour</span><input type="color" id="e_color" value="${e.color}"></div>`+
-  `<label><input type="checkbox" id="e_dash" ${e.dash?'checked':''}> dashed</label><label><input type="checkbox" id="e_arrow" ${e.arrow?'checked':''}> arrow head</label></details>`+
+  `<label><input type="checkbox" id="e_dash" ${e.dash?'checked':''}> dashed</label></details>`+
   `<button id="e_rev">Reverse direction</button><button id="e_del">Delete</button>`;
   const bind=(id,k,f=x=>x)=>{const el=document.getElementById(id);el.addEventListener('input',()=>{E.forEach(q=>{q[k]=f(el.type==='checkbox'?el.checked:el.value)});render()});el.addEventListener('change',()=>push())};
-  bind('e_label','label');bind('e_lfs','lfs',Number);bind('e_lc','lc');bind('e_route','route');bind('e_fs','fs');bind('e_ts','ts');bind('e_bend','bend',Number);bind('e_w','w',Number);bind('e_color','color');bind('e_dash','dash');bind('e_arrow','arrow');
+  bind('e_label','label');bind('e_lfs','lfs',Number);bind('e_lc','lc');bind('e_route','route');bind('e_fs','fs');bind('e_ts','ts');bind('e_bend','bend',Number);bind('e_w','w',Number);bind('e_color','color');bind('e_dash','dash');bind('e_rad','rad',Number);bind('e_at','at');
+  {const el=document.getElementById('e_ah');el.addEventListener('change',()=>{E.forEach(q=>{q.arrow=el.value!=='none';if(el.value!=='none')q.ah=el.value});render();push()})}
   document.getElementById('e_rev').onclick=()=>{E.forEach(q=>{[q.from,q.to]=[q.to,q.from];[q.fs,q.ts]=[q.ts,q.fs]});push();refresh()};document.getElementById('e_del').onclick=()=>{const I=new Set(E.map(q=>q.id));S.edges=S.edges.filter(x=>!I.has(x.id));selE=null;selEs.clear();push();refresh()};return}
  if(sel.size>=1){const T=S.nodes.filter(q=>sel.has(q.id)),n=T[0],one=T.length===1,isImg=n.type==='img';
   let h=`<h4>${one?(isImg?'Image box':n.type==='text'?'Text box':'Group frame'):T.length+' boxes selected (changes apply to all)'}</h4>`;
