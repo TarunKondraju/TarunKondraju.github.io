@@ -1,6 +1,13 @@
 {
   "photos": [
     {
+      "src": "/assets/images/gallery/Drone_Field_Flight_2026/field_team_drones.webp",
+      "event": "Drone Field Flight",
+      "date": "2026-12-30",
+      "place": "",
+      "name": "Team with drones and sensors after the field flight"
+    },
+    {
       "src": "/assets/images/gallery/DeployAI_2026_IIT_Ropar/group_photo.webp",
       "event": "DeployAI 2026 Winter School, IIT Ropar",
       "date": "2026-12-21",
