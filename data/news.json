@@ -29,9 +29,128 @@
       "link": "https://www.linkedin.com/posts/hackathon-agrifood-aiforfoodsystems-ugcPost-7514708980602916864-iEpk/"
     },
     {
+      "date": "2026-08",
+      "title": "Presented our work at MIGARS 2026",
+      "text": "Presented at the 4th International Conference on Machine Intelligence for GeoAnalytics and Remote Sensing (MIGARS 2026).",
+      "image": "",
+      "link": ""
+    },
+    {
       "date": "2026-03-16",
       "title": "International training at ICRISAT: digital and geospatial technologies for agricultural monitoring",
       "text": "We presented three sessions on drone remote sensing and variable-rate technology at the ISSCA-ITEC international training programme, Digital and Geospatial Technologies for Agricultural Monitoring and Decision Support, at ICRISAT, Hyderabad. The programme brought together participants from partner countries.",
+      "image": "",
+      "link": ""
+    },
+    {
+      "date": "2026",
+      "title": "Co-authored the book Drone Imaging and Analytics for Agriculture",
+      "text": "Published by ICAR-Indian Agricultural Research Institute, New Delhi (ISBN 978-81-999568-2-7).",
+      "image": "",
+      "link": ""
+    },
+    {
+      "date": "2026",
+      "title": "Released GeoLabel Studio and Field Crop Mapper",
+      "text": "Two open-source tools: GeoLabel Studio for browser-based image labelling, and Field Crop Mapper for marking crops on drone orthomosaics and estimating crop area.",
+      "image": "",
+      "link": ""
+    },
+    {
+      "date": "2025-12-18",
+      "title": "Guest lecture on drones and remote sensing at ICAR-NAARM, Hyderabad",
+      "text": "Delivered a lecture in the five-day training programme on Precision Agriculture Using Drones and Remote Sensing Data.",
+      "image": "",
+      "link": ""
+    },
+    {
+      "date": "2025-03",
+      "title": "Received the DGCA Remote Pilot Certificate",
+      "text": "Certified as a drone remote pilot under the Directorate General of Civil Aviation, Government of India.",
+      "image": "",
+      "link": ""
+    },
+    {
+      "date": "2025",
+      "title": "Research papers on crop, soil and drone sensing",
+      "text": "Co-authored seven conference papers and proceedings and a journal article in the International Journal of Remote Sensing.",
+      "image": "",
+      "link": ""
+    },
+    {
+      "date": "2024-12",
+      "title": "Resource person at ICAR drone technology trainings",
+      "text": "Spoke at the training programme on Drone Technology and Its Applications in Agriculture (2-3 December) and at the ICAR-CIFRI and ICAR-IARI training-cum-workshop (11 December).",
+      "image": "",
+      "link": ""
+    },
+    {
+      "date": "2023",
+      "title": "Conference papers on UAV crop sensing",
+      "text": "Co-authored work on wheat chlorophyll retrieval (IEEE InGARSS) and rice nitrogen monitoring (International Rice Research Institute conference proceedings).",
+      "image": "",
+      "link": ""
+    },
+    {
+      "date": "2022-12",
+      "title": "Completed Esri India ArcGIS training",
+      "text": "Received the Certificate of Participation for ArcGIS certified training from Esri India.",
+      "image": "",
+      "link": ""
+    },
+    {
+      "date": "2022-02",
+      "title": "Joined ICAR-IARI as a post-doctoral Research Associate",
+      "text": "Started at the Division of Agricultural Physics, ICAR-Indian Agricultural Research Institute, New Delhi.",
+      "image": "",
+      "link": ""
+    },
+    {
+      "date": "2022",
+      "title": "BRICS remote sensing training and new publications",
+      "text": "Attended the BRICS training on remote sensing products in ecology and environment, and published work on Bengaluru's lakes (IEEE M2GARSS) and coral reef mapping (Regional Studies in Marine Science).",
+      "image": "",
+      "link": ""
+    },
+    {
+      "date": "2021-12",
+      "title": "Presented at the HYDRO 2021 International Conference",
+      "text": "Presented research on the impact of fertilizer application on Nagarjuna Sagar Reservoir.",
+      "image": "",
+      "link": ""
+    },
+    {
+      "date": "2021-07",
+      "title": "Ocean remote sensing training at INCOIS, Hyderabad",
+      "text": "Attended Principles of Ocean Remote Sensing and Its Applications at ITCOocean, INCOIS.",
+      "image": "",
+      "link": ""
+    },
+    {
+      "date": "2021",
+      "title": "Completed Ph.D. in Spatial Informatics at IIIT Hyderabad",
+      "text": "Thesis on water quality in inland water bodies and its interaction with land use. Also took up a Senior Research Fellowship at IIIT Hyderabad.",
+      "image": "",
+      "link": ""
+    },
+    {
+      "date": "2019",
+      "title": "Papers on coral reefs and reservoir water quality, 2014-2019",
+      "text": "Published journal and conference papers, including in the Journal of the Indian Society of Remote Sensing and ISPRS Annals and Archives.",
+      "image": "",
+      "link": ""
+    },
+    {
+      "date": "2012",
+      "title": "First research publications, 2011-2012",
+      "text": "Early papers on rainfall prediction, evapotranspiration and atmospheric correction of satellite imagery.",
+      "image": "",
+      "link": ""
+    },
+    {
+      "date": "2012",
+      "title": "Completed B.Tech. and M.Tech.",
+      "text": "B.Tech. in Biotechnology from St. Martin's Engineering College, Hyderabad (2010), and M.Tech. in Energy and Environmental Engineering from VIT, Vellore (2012).",
       "image": "",
       "link": ""
     }
